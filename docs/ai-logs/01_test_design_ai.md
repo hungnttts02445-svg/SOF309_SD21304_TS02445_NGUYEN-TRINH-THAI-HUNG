@@ -30,25 +30,25 @@ Tuy nhiên, tại thời điểm bắt đầu phiên làm việc:
 
 ### 1.3. Đầu vào AI đã đọc
 
-| Tệp | Nội dung sử dụng |
-| :--- | :--- |
-| `docs/SPECIFICATIONS.md` | Yêu cầu chức năng, quy tắc nghiệp vụ, thông báo lỗi, DEF-01 - DEF-14 |
-| `docs/HUONG_DAN_CHI_TIET_6_TUAN.md` | Tiêu chí nghiệm thu Tuần 1 - 2, kỹ thuật bắt buộc |
-| `README.md` | Cấu trúc repo, rubric Y1 - Y6 |
-| `backend/src/main/java/controller/AuthController.java` | Luồng login/register/logout/me/acknowledge |
-| `backend/src/main/java/controller/PuzzleController.java` | Phân trang, tìm kiếm, lọc, chi tiết |
-| `backend/src/main/java/controller/SubmissionController.java` | Rate limit, validate source code, ánh xạ ngôn ngữ, xử lý Judge0 |
-| `backend/src/main/java/controller/UserSearchController.java` | Danh sách người dùng và phân trang |
-| `backend/src/main/java/controller/TeamBrowseController.java` | Danh sách, chi tiết, thống kê nhóm |
-| `backend/src/main/java/controller/TeamManageController.java` | Tạo, join, leave, kick, update, shoutout, transfer, disband |
-| `backend/src/main/java/controller/AdminPuzzleController.java` | CRUD bài tập, ngôn ngữ |
-| `backend/src/main/java/controller/AdminTestcaseController.java` | CRUD testcase |
-| `backend/src/main/java/controller/AdminUserController.java` | Danh sách, chi tiết, ban, reactivate, xóa mềm |
-| `backend/src/main/java/filter/AuthFilter.java` | Phân quyền Admin (401/403) |
-| `backend/src/main/java/util/ResponseUtil.java` | Định dạng JSON thành công/lỗi |
-| `frontend/pages/guest/auth/*.html`, `frontend/services/authUiService.js` | ID phần tử và thông báo lỗi giao diện |
-| `frontend/pages/guest/auth/forgot-password.js` | Luồng quên mật khẩu và lỗi nút bị khóa |
-| `frontend/pages/user/solve/index.html` | Nút Submit, editor, vùng kết quả |
+| Tệp                                                                      | Nội dung sử dụng                                                     |
+| :----------------------------------------------------------------------- | :------------------------------------------------------------------- |
+| `docs/SPECIFICATIONS.md`                                                 | Yêu cầu chức năng, quy tắc nghiệp vụ, thông báo lỗi, DEF-01 - DEF-14 |
+| `docs/HUONG_DAN_CHI_TIET_6_TUAN.md`                                      | Tiêu chí nghiệm thu Tuần 1 - 2, kỹ thuật bắt buộc                    |
+| `README.md`                                                              | Cấu trúc repo, rubric Y1 - Y6                                        |
+| `backend/src/main/java/controller/AuthController.java`                   | Luồng login/register/logout/me/acknowledge                           |
+| `backend/src/main/java/controller/PuzzleController.java`                 | Phân trang, tìm kiếm, lọc, chi tiết                                  |
+| `backend/src/main/java/controller/SubmissionController.java`             | Rate limit, validate source code, ánh xạ ngôn ngữ, xử lý Judge0      |
+| `backend/src/main/java/controller/UserSearchController.java`             | Danh sách người dùng và phân trang                                   |
+| `backend/src/main/java/controller/TeamBrowseController.java`             | Danh sách, chi tiết, thống kê nhóm                                   |
+| `backend/src/main/java/controller/TeamManageController.java`             | Tạo, join, leave, kick, update, shoutout, transfer, disband          |
+| `backend/src/main/java/controller/AdminPuzzleController.java`            | CRUD bài tập, ngôn ngữ                                               |
+| `backend/src/main/java/controller/AdminTestcaseController.java`          | CRUD testcase                                                        |
+| `backend/src/main/java/controller/AdminUserController.java`              | Danh sách, chi tiết, ban, reactivate, xóa mềm                        |
+| `backend/src/main/java/filter/AuthFilter.java`                           | Phân quyền Admin (401/403)                                           |
+| `backend/src/main/java/util/ResponseUtil.java`                           | Định dạng JSON thành công/lỗi                                        |
+| `frontend/pages/guest/auth/*.html`, `frontend/services/authUiService.js` | ID phần tử và thông báo lỗi giao diện                                |
+| `frontend/pages/guest/auth/forgot-password.js`                           | Luồng quên mật khẩu và lỗi nút bị khóa                               |
+| `frontend/pages/user/solve/index.html`                                   | Nút Submit, editor, vùng kết quả                                     |
 
 ---
 
@@ -104,11 +104,11 @@ docs/ai-logs/01_test_design_ai.md.
 
 ### 3.1. Tệp đã tạo/cập nhật
 
-| Tệp | Kết quả |
-| :--- | :--- |
-| `docs/TEST_PLAN.md` | Viết mới hoàn toàn, 15 mục, thay thế mẫu 22 dòng |
-| `docs/TEST_CASES.md` | Viết mới hoàn toàn, 11 nhóm chức năng, 201 ca kiểm thử |
-| `docs/ai-logs/01_test_design_ai.md` | Tệp này - ghi log prompt, kết quả và chỉnh sửa |
+| Tệp                                 | Kết quả                                                |
+| :---------------------------------- | :----------------------------------------------------- |
+| `docs/TEST_PLAN.md`                 | Viết mới hoàn toàn, 15 mục, thay thế mẫu 22 dòng       |
+| `docs/TEST_CASES.md`                | Viết mới hoàn toàn, 11 nhóm chức năng, 201 ca kiểm thử |
+| `docs/ai-logs/01_test_design_ai.md` | Tệp này - ghi log prompt, kết quả và chỉnh sửa         |
 
 ### 3.2. Cấu trúc `TEST_PLAN.md`
 
@@ -134,20 +134,20 @@ AI đã sinh 15 mục:
 
 AI đã sinh 201 ca, chia thành 11 nhóm:
 
-| Nhóm | Số ca | Khoảng ID |
-| :--- | :---: | :--- |
-| Xác thực | 28 | TC_AUTH_01 - TC_AUTH_28 |
-| Quên mật khẩu | 7 | TC_FPW_01 - TC_FPW_07 |
-| Bài tập | 19 | TC_PUZ_01 - TC_PUZ_19 |
-| Nộp bài | 26 | TC_SUB_01 - TC_SUB_26 |
-| Chạy thử code | 2 | TC_RUN_01 - TC_RUN_02 |
-| Xếp hạng, tìm người dùng | 8 | TC_RANK_01 - TC_RANK_08 |
-| Nhóm | 44 | TC_TEAM_01 - TC_TEAM_44 |
-| Quản trị bài tập | 24 | TC_CRUD_01 - TC_CRUD_24 |
-| Quản trị testcase | 17 | TC_TCM_01 - TC_TCM_17 |
-| Quản trị người dùng | 18 | TC_USR_01 - TC_USR_18 |
-| Phi chức năng | 8 | TC_NFR_01 - TC_NFR_08 |
-| **Tổng** | **201** | — |
+| Nhóm                     |  Số ca  | Khoảng ID               |
+| :----------------------- | :-----: | :---------------------- |
+| Xác thực                 |   28    | TC_AUTH_01 - TC_AUTH_28 |
+| Quên mật khẩu            |    7    | TC_FPW_01 - TC_FPW_07   |
+| Bài tập                  |   19    | TC_PUZ_01 - TC_PUZ_19   |
+| Nộp bài                  |   26    | TC_SUB_01 - TC_SUB_26   |
+| Chạy thử code            |    2    | TC_RUN_01 - TC_RUN_02   |
+| Xếp hạng, tìm người dùng |    8    | TC_RANK_01 - TC_RANK_08 |
+| Nhóm                     |   44    | TC_TEAM_01 - TC_TEAM_44 |
+| Quản trị bài tập         |   24    | TC_CRUD_01 - TC_CRUD_24 |
+| Quản trị testcase        |   17    | TC_TCM_01 - TC_TCM_17   |
+| Quản trị người dùng      |   18    | TC_USR_01 - TC_USR_18   |
+| Phi chức năng            |    8    | TC_NFR_01 - TC_NFR_08   |
+| **Tổng**                 | **201** | —                       |
 
 Phân bổ theo tầng chính: Unit 49, API 113, UI 39.
 Phân bổ theo loại: Positive 68, Negative 92, Boundary 23, Security 10, NFR 7, Edge 1.
@@ -156,22 +156,22 @@ Phân bổ theo loại: Positive 68, Negative 92, Boundary 23, Security 10, NFR 
 
 AI giữ nguyên các Test Case ID mà `SPECIFICATIONS.md` đã tham chiếu:
 
-| Mã | Test Case | Nội dung kiểm tra |
-| :--- | :--- | :--- |
-| DEF-01 | TC_SUB_16 | `lang_id=99` không được âm thầm đổi thành Python |
-| DEF-02 | TC_SUB_10 | `user_code=""` phải bị chặn |
-| DEF-03 | TC_SUB_11 | Thiếu `puz_id`/`lang_id` phải trả 400, không phải NPE |
-| DEF-04 | TC_CRUD_04 | `difficulty` phải thuộc Easy/Medium/Hard |
-| DEF-05 | TC_CRUD_05 | `score` không được âm |
-| DEF-06 | TC_AUTH_02, TC_AUTH_03 | Thông báo đăng nhập sai khác SRS |
-| DEF-07 | TC_AUTH_10 | Admin phải được chuyển tới trang Admin |
-| DEF-08 | TC_RUN_01, TC_RUN_02 | Phải có chức năng chạy thử riêng |
-| DEF-09 | TC_RANK_02 | Danh sách phải sắp theo điểm giảm dần |
-| DEF-10 | TC_TEAM_07 | Tạo nhóm trùng tên không được làm mất nhóm cũ |
-| DEF-11 | TC_FPW_04 | Nút gửi phải bật lại sau lỗi email rỗng |
-| DEF-12 | TC_TCM_06 | `puzId` phải tồn tại |
-| DEF-13 | TC_TCM_07 | `input`/`output` phải bắt buộc |
-| DEF-14 | TC_USR_08 | Ban `id` không tồn tại phải trả 404 |
+| Mã     | Test Case              | Nội dung kiểm tra                                     |
+| :----- | :--------------------- | :---------------------------------------------------- |
+| DEF-01 | TC_SUB_16              | `lang_id=99` không được âm thầm đổi thành Python      |
+| DEF-02 | TC_SUB_10              | `user_code=""` phải bị chặn                           |
+| DEF-03 | TC_SUB_11              | Thiếu `puz_id`/`lang_id` phải trả 400, không phải NPE |
+| DEF-04 | TC_CRUD_04             | `difficulty` phải thuộc Easy/Medium/Hard              |
+| DEF-05 | TC_CRUD_05             | `score` không được âm                                 |
+| DEF-06 | TC_AUTH_02, TC_AUTH_03 | Thông báo đăng nhập sai khác SRS                      |
+| DEF-07 | TC_AUTH_10             | Admin phải được chuyển tới trang Admin                |
+| DEF-08 | TC_RUN_01, TC_RUN_02   | Phải có chức năng chạy thử riêng                      |
+| DEF-09 | TC_RANK_02             | Danh sách phải sắp theo điểm giảm dần                 |
+| DEF-10 | TC_TEAM_07             | Tạo nhóm trùng tên không được làm mất nhóm cũ         |
+| DEF-11 | TC_FPW_04              | Nút gửi phải bật lại sau lỗi email rỗng               |
+| DEF-12 | TC_TCM_06              | `puzId` phải tồn tại                                  |
+| DEF-13 | TC_TCM_07              | `input`/`output` phải bắt buộc                        |
+| DEF-14 | TC_USR_08              | Ban `id` không tồn tại phải trả 404                   |
 
 ### 3.5. Trích đoạn kết quả gốc
 
@@ -210,16 +210,16 @@ Kết quả: 201 dòng, không có dòng nào sai số cột; tổng khớp bả
 
 > Cột **Người quyết định** phân biệt rõ: `Sinh viên` là lựa chọn trực tiếp của bạn trong phiên; `AI` là điều chỉnh kỹ thuật do AI thực hiện để bảo đảm tính nhất quán và truy vết. Sinh viên cần rà soát lại toàn bộ trước khi nộp.
 
-| Nội dung | Hướng ban đầu | Kết quả chốt | Lý do | Người quyết định |
-| :--- | :--- | :--- | :--- | :---: |
-| Phạm vi Test Case | AI đưa 2 lựa chọn: core 30 - 40 ca hoặc full coverage | **Full coverage - 201 ca** | Phủ đủ FR01 - FR16, NFR và toàn bộ DEF để bảo vệ trước giảng viên | Sinh viên |
-| Trạng thái ca kiểm thử | Có thể ghi "Pass" theo mẫu | **"Chưa chạy"** | Chưa thực thi, không được tuyên bố Pass khi chưa có bằng chứng | AI |
-| Mã Test Case cho DEF | Có thể đánh số lại theo thứ tự mới | **Giữ đúng ID trong SPECIFICATIONS.md** | Nếu đổi ID, bảng DEF ở mục 7 sẽ mất truy vết | AI |
-| Ca kiểm thử biên | Tách mỗi giá trị thành một dòng | **Gộp thành ca dữ liệu (data-driven) khi cùng kết quả** | Thuận tiện chuyển thành `@ParameterizedTest` + `@CsvSource` ở Tuần 2 | AI |
-| Số lượng ca Nhóm | Bản nháp AI dự kiến 35 ca | **44 ca** | Bổ sung nhánh chuyển chủ, kick, shoutout biên, thống kê và 3 ca giao diện | AI |
-| Số lượng ca Testcase | Bản nháp AI dự kiến 14 ca | **17 ca** | Bổ sung phân quyền, validation `puzId`, giao diện dashboard | AI |
-| Phân bổ tầng | Bản nháp ước lượng 58/74/69 | **Đếm thực tế 49/113/39** | AI đếm lại từ bảng, sửa số liệu cho khớp | AI |
-| Traceability | Ghi khoảng ID theo kế hoạch ban đầu | **Cập nhật lại sau khi chốt số ca** | Tránh khoảng ID trỏ tới ca không tồn tại (TEAM 42 → 44, TCM 16 → 17) | AI |
+| Nội dung               | Hướng ban đầu                                         | Kết quả chốt                                            | Lý do                                                                     | Người quyết định |
+| :--------------------- | :---------------------------------------------------- | :------------------------------------------------------ | :------------------------------------------------------------------------ | :--------------: |
+| Phạm vi Test Case      | AI đưa 2 lựa chọn: core 30 - 40 ca hoặc full coverage | **Full coverage - 201 ca**                              | Phủ đủ FR01 - FR16, NFR và toàn bộ DEF để bảo vệ trước giảng viên         |    Sinh viên     |
+| Trạng thái ca kiểm thử | Có thể ghi "Pass" theo mẫu                            | **"Chưa chạy"**                                         | Chưa thực thi, không được tuyên bố Pass khi chưa có bằng chứng            |        AI        |
+| Mã Test Case cho DEF   | Có thể đánh số lại theo thứ tự mới                    | **Giữ đúng ID trong SPECIFICATIONS.md**                 | Nếu đổi ID, bảng DEF ở mục 7 sẽ mất truy vết                              |        AI        |
+| Ca kiểm thử biên       | Tách mỗi giá trị thành một dòng                       | **Gộp thành ca dữ liệu (data-driven) khi cùng kết quả** | Thuận tiện chuyển thành `@ParameterizedTest` + `@CsvSource` ở Tuần 2      |        AI        |
+| Số lượng ca Nhóm       | Bản nháp AI dự kiến 35 ca                             | **44 ca**                                               | Bổ sung nhánh chuyển chủ, kick, shoutout biên, thống kê và 3 ca giao diện |        AI        |
+| Số lượng ca Testcase   | Bản nháp AI dự kiến 14 ca                             | **17 ca**                                               | Bổ sung phân quyền, validation `puzId`, giao diện dashboard               |        AI        |
+| Phân bổ tầng           | Bản nháp ước lượng 58/74/69                           | **Đếm thực tế 49/113/39**                               | AI đếm lại từ bảng, sửa số liệu cho khớp                                  |        AI        |
+| Traceability           | Ghi khoảng ID theo kế hoạch ban đầu                   | **Cập nhật lại sau khi chốt số ca**                     | Tránh khoảng ID trỏ tới ca không tồn tại (TEAM 42 → 44, TCM 16 → 17)      |        AI        |
 
 ### 4.2. Những điểm AI chưa làm được hoặc cần sinh viên bổ sung
 
