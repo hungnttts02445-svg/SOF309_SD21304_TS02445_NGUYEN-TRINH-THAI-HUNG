@@ -10,9 +10,20 @@
     '/frontend/services/api.js',
     '/frontend/services/authService.js'
   ];
+  function fireDepsReady() {
+    window.dispatchEvent(new Event('deps-ready'));
+  }
   function loadNext() {
     if (scriptSrcs.length === 0) {
-      window.dispatchEvent(new Event('deps-ready'));
+      // Doi DOMContentLoaded de moi script trong trang (vi du puzzle.js) kip
+      // dang ky listener truoc khi ban deps-ready. Neu khong, khi CDN loi
+      // nhanh (offline/bi chan), su kien co the ban truoc khi listener ton tai
+      // va component khong bao gio duoc khoi tao.
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', fireDepsReady, { once: true });
+      } else {
+        fireDepsReady();
+      }
       return;
     }
     var src = scriptSrcs.shift();

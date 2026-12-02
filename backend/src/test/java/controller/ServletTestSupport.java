@@ -21,6 +21,7 @@ import static org.mockito.ArgumentMatchers.anyBoolean;
 import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.doAnswer;
+import static org.mockito.Mockito.lenient;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
@@ -58,14 +59,14 @@ final class ServletTestSupport {
     static Request request(String uri, String jsonBody, Session session) {
         HttpServletRequest req = mock(HttpServletRequest.class);
         try {
-            when(req.getRequestURI()).thenReturn(uri);
-            when(req.getReader()).thenAnswer(invocation ->
+            lenient().when(req.getRequestURI()).thenReturn(uri);
+            lenient().when(req.getReader()).thenAnswer(invocation ->
                     new BufferedReader(new StringReader(jsonBody == null ? "" : jsonBody)));
         } catch (IOException e) {
             throw new IllegalStateException("Không mock được request body", e);
         }
-        when(req.getSession()).thenReturn(session.mock);
-        when(req.getSession(anyBoolean())).thenReturn(session.mock);
+        lenient().when(req.getSession()).thenReturn(session.mock);
+        lenient().when(req.getSession(anyBoolean())).thenReturn(session.mock);
         return new Request(req, session);
     }
 
@@ -74,12 +75,12 @@ final class ServletTestSupport {
         StringWriter output = new StringWriter();
         PrintWriter writer = new PrintWriter(output);
         try {
-            when(resp.getWriter()).thenReturn(writer);
+            lenient().when(resp.getWriter()).thenReturn(writer);
         } catch (IOException e) {
             throw new IllegalStateException("Không mock được response writer", e);
         }
         AtomicInteger status = new AtomicInteger(200);
-        doAnswer(invocation -> {
+        lenient().doAnswer(invocation -> {
             status.set(invocation.getArgument(0));
             return null;
         }).when(resp).setStatus(anyInt());
@@ -99,13 +100,13 @@ final class ServletTestSupport {
         private boolean invalidated;
 
         private Session() {
-            when(mock.getAttribute(anyString()))
+            lenient().when(mock.getAttribute(anyString()))
                     .thenAnswer(invocation -> attributes.get(invocation.getArgument(0)));
-            doAnswer(invocation -> {
+            lenient().doAnswer(invocation -> {
                 attributes.put(invocation.getArgument(0), invocation.getArgument(1));
                 return null;
             }).when(mock).setAttribute(anyString(), any());
-            doAnswer(invocation -> {
+            lenient().doAnswer(invocation -> {
                 attributes.clear();
                 invalidated = true;
                 return null;

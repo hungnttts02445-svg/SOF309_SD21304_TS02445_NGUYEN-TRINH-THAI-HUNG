@@ -97,6 +97,14 @@
       <version>5.12.0</version>
       <scope>test</scope>
     </dependency>
+
+    <!-- ===== Test dependencies (Week 3 - Selenium Page Object Model) ===== -->
+    <dependency>
+      <groupId>org.seleniumhq.selenium</groupId>
+      <artifactId>selenium-java</artifactId>
+      <version>4.20.0</version>
+      <scope>test</scope>
+    </dependency>
   </dependencies>
 
   <build>
