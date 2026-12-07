@@ -105,6 +105,14 @@
       <version>4.20.0</version>
       <scope>test</scope>
     </dependency>
+
+    <!-- ===== Test dependencies (Week 4 - TestNG runner, groups, DataProvider, listener) ===== -->
+    <dependency>
+      <groupId>org.testng</groupId>
+      <artifactId>testng</artifactId>
+      <version>7.10.2</version>
+      <scope>test</scope>
+    </dependency>
   </dependencies>
 
   <build>
@@ -126,6 +134,45 @@
         <configuration>
           <useModulePath>false</useModulePath>
         </configuration>
+      </plugin>
+
+      <!--
+        Week 4: Selenium UI suite chay bang TestNG.
+        - Surefire o tren van chay unit test controller bang JUnit 5.
+        - Failsafe duoc ep dung provider TestNG va doc testng.xml o thu muc goc.
+        - Bind vao phase test de `mvn test` chay ca JUnit lan TestNG.
+      -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-failsafe-plugin</artifactId>
+        <version>3.2.5</version>
+        <configuration>
+          <useModulePath>false</useModulePath>
+          <suiteXmlFiles>
+            <suiteXmlFile>${project.basedir}/../testng.xml</suiteXmlFile>
+          </suiteXmlFiles>
+          <systemPropertyVariables>
+            <screenshot.dir>${project.basedir}/../screenshots</screenshot.dir>
+          </systemPropertyVariables>
+          <reportsDirectory>${project.build.directory}/failsafe-reports</reportsDirectory>
+        </configuration>
+        <dependencies>
+          <dependency>
+            <groupId>org.apache.maven.surefire</groupId>
+            <artifactId>surefire-testng</artifactId>
+            <version>3.2.5</version>
+          </dependency>
+        </dependencies>
+        <executions>
+          <execution>
+            <id>testng-ui-suite</id>
+            <phase>test</phase>
+            <goals>
+              <goal>integration-test</goal>
+              <goal>verify</goal>
+            </goals>
+          </execution>
+        </executions>
       </plugin>
       <plugin>
         <groupId>org.codehaus.cargo</groupId>

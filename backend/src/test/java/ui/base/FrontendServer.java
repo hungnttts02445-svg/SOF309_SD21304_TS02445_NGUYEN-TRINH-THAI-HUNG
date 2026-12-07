@@ -2,8 +2,6 @@ package ui.base;
 
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
-import org.junit.jupiter.api.extension.BeforeAllCallback;
-import org.junit.jupiter.api.extension.ExtensionContext;
 
 import java.io.IOException;
 import java.io.OutputStream;
@@ -20,21 +18,24 @@ import java.util.concurrent.Executors;
  *
  * <p>Muc dich: bo test Selenium co the tu chay ma khong can bat Live Server
  * thu cong. Neu ban da mo website bang Live Server (hoac server khac) tren
- * cong 5500, extension se phat hien va khong khoi dong them.</p>
+ * cong 5500, server se phat hien va khong khoi dong them.</p>
  *
  * <p>Thu muc goc duoc tim bang cach di nguoc tu {@code user.dir} len tren cho
  * toi khi gap {@code frontend/index.html}. Co the chi dinh truc tiep bang
  * {@code -Dfrontend.root=C:\duong\dan\project}.</p>
  */
-public final class FrontendServerExtension implements BeforeAllCallback {
+public final class FrontendServer {
 
     public static final int PORT = 5500;
 
     private static final Object LOCK = new Object();
     private static boolean initialized;
 
-    @Override
-    public void beforeAll(ExtensionContext context) {
+    private FrontendServer() {
+    }
+
+    /** Khoi dong static server mot lan cho ca TestNG suite. */
+    public static void ensureStarted() {
         synchronized (LOCK) {
             if (initialized) {
                 return;

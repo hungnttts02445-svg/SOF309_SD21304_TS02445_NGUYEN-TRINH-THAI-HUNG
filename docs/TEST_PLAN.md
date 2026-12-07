@@ -116,7 +116,7 @@
 | Trình duyệt | Google Chrome bản mới nhất; Selenium Manager tự tải ChromeDriver |
 | Dịch vụ xác thực | Firebase Authentication (project thật, tài khoản test tạo sẵn) |
 | Dịch vụ chấm code | Judge0 CE (endpoint công khai hoặc self-host) |
-| Công cụ test | JUnit 5.10.2, Selenium 4.20.0, Mockito 5, Postman |
+| Công cụ test | JUnit 5.10.2 (controller), TestNG 7.10.2 (Selenium UI), Selenium 4.20.0, Mockito 5, Postman |
 | Quản lý mã nguồn | Git + GitHub, workflow `.github/workflows/test.yml` |
 
 **Lưu ý bảo mật:** các tệp `persistence.xml`, `db.properties`, `firebase-service-account.json`, `r2.properties`, `ca-truststore.jks`, `frontend/utils/constants.js` không được đưa lên Git. Khi chạy CI, dùng GitHub Secrets.
@@ -225,7 +225,7 @@
 - `docs/TEST_PLAN.md` - tài liệu này.
 - `docs/TEST_CASES.md` - bộ ca kiểm thử chi tiết, có truy vết.
 - Mã nguồn Unit Test JUnit 5 cho Controller.
-- Mã nguồn Selenium theo Page Object Model.
+- Mã nguồn Selenium theo Page Object Model, chạy bằng TestNG.
 - `testng.xml`, `screenshots/` (ảnh khi fail).
 - `.github/workflows/test.yml` và báo cáo trên tab Actions.
 - `docs/ai-logs/01_test_design_ai.md` đến `06_code_review_ai.md`.

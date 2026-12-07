@@ -94,7 +94,7 @@ git push origin main
 
 ```text
 SOF309_<MÃ_LỚP>_<MSSV>_<HoTen>/
-├── pom.xml                               # Đã tích hợp sẵn JUnit 5 & Selenium 4
+├── pom.xml                               # Đã tích hợp sẵn JUnit 5, TestNG & Selenium 4
 ├── testng.xml                            # File điều phối chạy Suite, Groups & Listeners
 ├── .github/
 │   └── workflows/

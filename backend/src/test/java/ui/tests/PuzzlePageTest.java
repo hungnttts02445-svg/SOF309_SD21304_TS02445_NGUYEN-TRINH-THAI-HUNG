@@ -1,9 +1,8 @@
 package ui.tests;
 
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
 import org.openqa.selenium.JavascriptExecutor;
+import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Test;
 import ui.base.BaseUiTest;
 import ui.pages.PuzzlePage;
 
@@ -11,8 +10,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.testng.Assert.assertEquals;
+import static org.testng.Assert.assertTrue;
 
 /**
  * Kiem thu trang danh sach bai tap (Puzzles).
@@ -23,35 +22,35 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * Nho vay test kiem tra duoc render dong, tim kiem, loc va phan trang ma khong
  * phu thuoc backend/MySQL dang chay hay khong.</p>
  */
-class PuzzlePageTest extends BaseUiTest {
+public class PuzzlePageTest extends BaseUiTest {
 
     private PuzzlePage puzzlePage;
 
-    @BeforeEach
-    void openPuzzlePage() {
+    @BeforeMethod(alwaysRun = true)
+    public void openPuzzlePage() {
         puzzlePage = new PuzzlePage(driver).open();
     }
 
-    @Test
-    @DisplayName("Trang Puzzles hien thi dung cau truc bang va bo loc")
-    void puzzlePageDisplaysTableStructure() {
+    @Test(groups = "smoke",
+            description = "Trang Puzzles hien thi dung cau truc bang va bo loc")
+    public void puzzlePageDisplaysTableStructure() {
         assertTrue(puzzlePage.isLoaded(), "Phai o trang puzzle/index.html");
         assertTrue(puzzlePage.getHeading().equalsIgnoreCase("Puzzles"),
                 "Heading phai la Puzzles nhung la: " + puzzlePage.getHeading());
-        assertEquals("Search puzzles...", puzzlePage.getSearchPlaceholder());
+        assertEquals(puzzlePage.getSearchPlaceholder(), "Search puzzles...");
         assertTrue(puzzlePage.isSearchBoxDisplayed());
         assertTextsIgnoreCase(List.of("#", "Title", "Language", "Difficulty"),
                 puzzlePage.getColumnHeaders());
-        assertEquals(2, puzzlePage.getFilterCount());
+        assertEquals(puzzlePage.getFilterCount(), 2);
         assertTrue(puzzlePage.getFilterText(1).equalsIgnoreCase("Difficulty"),
                 "Filter 1 phai la Difficulty nhung la: " + puzzlePage.getFilterText(1));
         assertTrue(puzzlePage.getFilterText(2).equalsIgnoreCase("Language"),
                 "Filter 2 phai la Language nhung la: " + puzzlePage.getFilterText(2));
     }
 
-    @Test
-    @DisplayName("Dropdown Difficulty co du cac lua chon Easy/Medium/Hard")
-    void difficultyFilterShowsExpectedOptions() {
+    @Test(groups = "regression", dependsOnMethods = "puzzlePageDisplaysTableStructure",
+            description = "Dropdown Difficulty co du cac lua chon Easy/Medium/Hard")
+    public void difficultyFilterShowsExpectedOptions() {
         puzzlePage.openFilterMenu(1);
 
         assertTrue(puzzlePage.isFilterMenuOpen(1), "Menu Difficulty phai mo");
@@ -59,9 +58,9 @@ class PuzzlePageTest extends BaseUiTest {
                 puzzlePage.getFilterOptions(1));
     }
 
-    @Test
-    @DisplayName("Dropdown Language co du cac lua chon Python/Javascript/PHP")
-    void languageFilterShowsExpectedOptions() {
+    @Test(groups = "regression", dependsOnMethods = "puzzlePageDisplaysTableStructure",
+            description = "Dropdown Language co du cac lua chon Python/Javascript/PHP")
+    public void languageFilterShowsExpectedOptions() {
         puzzlePage.openFilterMenu(2);
 
         assertTrue(puzzlePage.isFilterMenuOpen(2), "Menu Language phai mo");
@@ -69,86 +68,84 @@ class PuzzlePageTest extends BaseUiTest {
                 puzzlePage.getFilterOptions(2));
     }
 
-    @Test
-    @DisplayName("Bang render dong du lieu va link toi trang giai bai")
-    void tableRendersRowsAndLinks() {
+    @Test(groups = "smoke", dependsOnMethods = "puzzlePageDisplaysTableStructure",
+            description = "Bang render dong du lieu va link toi trang giai bai")
+    public void tableRendersRowsAndLinks() {
         renderRows(samplePuzzles(), 1, 1);
 
-        assertEquals(2, puzzlePage.getRowCount());
-        assertEquals(List.of("Two Sum", "Binary Search"), puzzlePage.getRowTitles());
-        assertEquals(List.of("Python", "Javascript"), puzzlePage.getRowLanguages());
-        assertEquals(List.of("Easy", "Medium"), puzzlePage.getRowDifficulties());
+        assertEquals(puzzlePage.getRowCount(), 2);
+        assertEquals(puzzlePage.getRowTitles(), List.of("Two Sum", "Binary Search"));
+        assertEquals(puzzlePage.getRowLanguages(), List.of("Python", "Javascript"));
+        assertEquals(puzzlePage.getRowDifficulties(), List.of("Easy", "Medium"));
         assertTrue(puzzlePage.getRowLinks().get(0).endsWith("solve/index.html?id=1"),
                 "Dong dau phai link toi solve?id=1 nhung la: " + puzzlePage.getRowLinks().get(0));
     }
 
-    @Test
-    @DisplayName("Phan trang hien thi dung so trang va trang hien tai")
-    void paginationReflectsCurrentPage() {
+    @Test(groups = "regression", dependsOnMethods = "tableRendersRowsAndLinks",
+            description = "Phan trang hien thi dung so trang va trang hien tai")
+    public void paginationReflectsCurrentPage() {
         renderRows(samplePuzzles(), 2, 3);
 
         assertTextsIgnoreCase(List.of("First", "Prev", "1", "2", "3", "Next", "Last"),
                 puzzlePage.getPageLinkLabels());
-        assertEquals("2", puzzlePage.getActivePageNumber());
+        assertEquals(puzzlePage.getActivePageNumber(), "2");
     }
 
-    @Test
-    @DisplayName("Bam Next chuyen sang trang 2 va render lai du lieu")
-    void nextPageUpdatesActivePage() {
+    @Test(groups = "regression", dependsOnMethods = "paginationReflectsCurrentPage",
+            description = "Bam Next chuyen sang trang 2 va render lai du lieu")
+    public void nextPageUpdatesActivePage() {
         stubPuzzleApi();
         renderRows(samplePuzzles(), 1, 3);
-        assertEquals("1", puzzlePage.getActivePageNumber());
+        assertEquals(puzzlePage.getActivePageNumber(), "1");
 
         puzzlePage.clickNextPage();
 
         String activePage = puzzlePage.getActivePageNumber();
-        assertEquals("2", activePage, "Sau khi bam Next phai o trang 2 nhung la " + activePage);
+        assertEquals(activePage, "2", "Sau khi bam Next phai o trang 2 nhung la " + activePage);
         assertTrue(puzzlePage.getRowCount() > 0, "Trang 2 phai co du lieu");
     }
 
-    @Test
-    @DisplayName("Tim kiem theo tieu de chi hien thi bai phu hop")
-    void searchFiltersRowsByTitle() {
+    @Test(groups = "regression", dependsOnMethods = "tableRendersRowsAndLinks",
+            description = "Tim kiem theo tieu de chi hien thi bai phu hop")
+    public void searchFiltersRowsByTitle() {
         stubPuzzleApi();
         renderRows(samplePuzzles(), 1, 1);
 
         puzzlePage.searchFor("Binary");
 
-        assertEquals(List.of("Binary Search"), puzzlePage.getRowTitles());
+        assertEquals(puzzlePage.getRowTitles(), List.of("Binary Search"));
     }
 
-    @Test
-    @DisplayName("Loc Difficulty=Easy chi hien thi bai Easy")
-    void difficultyFilterRendersMatchingRows() {
+    @Test(groups = "regression", dependsOnMethods = "tableRendersRowsAndLinks",
+            description = "Loc Difficulty=Easy chi hien thi bai Easy")
+    public void difficultyFilterRendersMatchingRows() {
         stubPuzzleApi();
         renderRows(samplePuzzles(), 1, 1);
         puzzlePage.selectDifficulty("Easy");
 
         assertTrue(puzzlePage.getFilterText(1).equalsIgnoreCase("Easy"),
                 "Filter Difficulty phai la Easy nhung la: " + puzzlePage.getFilterText(1));
-        assertEquals(List.of("Two Sum", "Valid Parentheses"), puzzlePage.getRowTitles());
-        assertEquals(List.of("Easy", "Easy"), puzzlePage.getRowDifficulties());
+        assertEquals(puzzlePage.getRowTitles(), List.of("Two Sum", "Valid Parentheses"));
+        assertEquals(puzzlePage.getRowDifficulties(), List.of("Easy", "Easy"));
     }
 
-    @Test
-    @DisplayName("Tim kiem khong co ket qua hien thi trang thai rong")
-    void emptySearchShowsEmptyState() {
+    @Test(groups = "regression", dependsOnMethods = "searchFiltersRowsByTitle",
+            description = "Tim kiem khong co ket qua hien thi trang thai rong")
+    public void emptySearchShowsEmptyState() {
         stubPuzzleApi();
         renderRows(samplePuzzles(), 1, 1);
 
         puzzlePage.searchFor("khong-co-bai-nao");
 
         assertTrue(puzzlePage.isEmptyStateDisplayed(), "Phai hien thi .pt-empty");
-        assertEquals("No puzzles found.", puzzlePage.getEmptyMessage());
+        assertEquals(puzzlePage.getEmptyMessage(), "No puzzles found.");
     }
 
     // ------------------------------------------------------------------
     // Helpers
     // ------------------------------------------------------------------
 
-    /**
-     * Nap du lieu mau bang API that cua component (khong qua network).
-     */
+    /** Nap du lieu mau bang API that cua component (khong qua network). */
     private void renderRows(List<Map<String, Object>> rows, int page, int totalPages) {
         Map<String, Object> pagination = new HashMap<>();
         pagination.put("page", page);
@@ -211,7 +208,7 @@ class PuzzlePageTest extends BaseUiTest {
 
     /** So sanh danh sach text khong phan biet hoa/thuong (CSS co the uppercase). */
     private static void assertTextsIgnoreCase(List<String> expected, List<String> actual) {
-        assertEquals(expected.size(), actual.size(),
+        assertEquals(actual.size(), expected.size(),
                 "So luong text khong khop. Expected=" + expected + ", actual=" + actual);
         for (int i = 0; i < expected.size(); i++) {
             String expectedValue = expected.get(i);

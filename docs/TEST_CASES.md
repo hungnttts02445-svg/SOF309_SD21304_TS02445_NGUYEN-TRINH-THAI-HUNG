@@ -320,7 +320,7 @@
 | :-------------------------- | :-----: | :---------------------------------------------------------------- |
 | Unit (gồm Unit và Unit/API) |   49    | Chạy bằng JUnit 5 + Mockito ở Tuần 2                              |
 | API (gồm API và API/UI)     |   113   | Chạy trên Tomcat + MySQL + Firebase/Judge0                        |
-| UI (gồm UI và UI/API)       |   39    | Chạy bằng Selenium POM ở Tuần 3 - 4                               |
+| UI (gồm UI và UI/API)       |   39    | Chạy bằng Selenium POM + TestNG ở Tuần 3 - 4                      |
 | **Tổng**                    | **201** | Một ca có thể được kiểm chứng ở nhiều tầng; số trên là tầng chính |
 
 ### 12.2. Phân bổ theo loại

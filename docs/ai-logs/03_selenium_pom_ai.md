@@ -1,6 +1,8 @@
-# AI Log 03 — Selenium Page Object Model (Tuần 3)
+# AI Log 03 — Selenium Page Object Model & TestNG (Tuần 3–4)
 
-## 1. Prompt yêu cầu
+Tài liệu này ghi lại prompt, phân tích, thay đổi và kết quả chạy thật của phần Selenium UI test trong dự án DevClimb. Nội dung được viết bằng tiếng Việt, mã hoá UTF-8.
+
+## 1. Prompt yêu cầu (Tuần 3)
 
 > "Hãy bắt đầu thực hiện TUẦN 3 của dự án kiểm thử phần mềm. Hãy phân tích source code website và xây dựng cấu trúc Selenium Page Object Model (POM).
 >
@@ -35,13 +37,13 @@ Kết luận:
    - `.pt-filter-row .dropdown-toggle` (dropdown tự viết, không phải `<select>`)
 4. Frontend chạy mặc định tại `http://localhost:5500`; backend API tại cổng `8080`.
 
-## 3. File đã tạo
+## 3. File đã tạo (Tuần 3)
 
 ```text
 backend/src/test/java/ui/
 ├── base/
-│   ├── DriverFactory.java   # khởi tạo ChromeDriver
-│   └── BaseUiTest.java      # @BeforeEach mở Chrome, @AfterEach quit()
+│   ├── DriverFactory.java      # khởi tạo ChromeDriver
+│   └── BaseUiTest.java         # mở/thoát Chrome theo vòng đời test
 ├── pages/
 │   ├── BasePage.java
 │   ├── LoginPage.java
@@ -49,7 +51,11 @@ backend/src/test/java/ui/
 │   ├── PuzzlePage.java
 │   └── README.md
 └── tests/
-    ├── DriverSmokeTest.java # kiểm tra Chrome + WebDriverWait
+    ├── DriverSmokeTest.java
+    ├── HomePageTest.java
+    ├── LoginPageTest.java
+    ├── RegisterPageTest.java
+    ├── PuzzlePageTest.java
     └── README.md
 ```
 
@@ -63,168 +69,210 @@ Thay đổi cấu hình:
 
 - Đọc base URL từ `-Dbase.url`, mặc định `http://localhost:5500`.
 - `WebDriverWait` 10 giây.
-- Các hàm dùng chung: `open`, `visible`, `click`, `type`, `textOf`, `isVisibleNow`,
-  `waitForUrlContains`, `waitForStaleness`.
+- Các hàm dùng chung: `open`, `visible`, `click`, `type`, `textOf`, `isVisibleNow`, `waitForUrlContains`, `waitForStaleness`.
 
 ### LoginPage
 
 - Locator: `#loginForm`, `#email`, `#password`, `#loginError`, `#googleBtn`, `#githubBtn`.
-- Nghiệp vụ: `login(email, password)`, `waitForErrorMessage()`,
-  `clickRegisterLink()` trả về `RegisterPage`, `clickForgotPassword()`.
+- Nghiệp vụ: `login(email, password)`, `waitForErrorMessage()`, `clickRegisterLink()` trả về `RegisterPage`, `clickForgotPassword()`.
 
 ### RegisterPage
 
-- Locator: `#registerForm`, `#regUsername`, `#regEmail`, `#regPassword`,
-  `#regConfirm`, `#registerError`.
-- Nghiệp vụ: `register(username, email, password, confirmPassword)`,
-  `waitForErrorMessage()`, `clickLoginLink()` trả về `LoginPage`.
+- Locator: `#registerForm`, `#regUsername`, `#regEmail`, `#regPassword`, `#regConfirm`, `#registerError`.
+- Nghiệp vụ: `register(username, email, password, confirmPassword)`, `waitForErrorMessage()`, `clickLoginLink()` trả về `LoginPage`.
 
 ### PuzzlePage
 
-- Locator: `#puzzle-table`, `#pt-input-puzzle-table`, `#pt-list-puzzle-table`,
-  `.pt-row`, `.pt-row-title`, `.pt-empty`, `.pt-page`, `.pt-filter-row .dropdown-toggle`.
-- Nghiệp vụ: `searchFor`, `selectDifficulty`, `selectLanguage`, `waitForTableData`,
-  `getRowTitles`, `clickPuzzleByTitle`, `clickNextPage`...
+- Locator: `#puzzle-table`, `#pt-input-puzzle-table`, `#pt-list-puzzle-table`, `.pt-row`, `.pt-row-title`, `.pt-empty`, `.pt-page`, `.pt-filter-row .dropdown-toggle`.
+- Nghiệp vụ: `searchFor`, `selectDifficulty`, `selectLanguage`, `waitForTableData`, `getRowTitles`, `clickPuzzleByTitle`, `clickNextPage`...
 - Xử lý bất đồng bộ bằng cách chờ element cũ bị **stale** trước khi đọc dữ liệu mới.
 
-## 5. Kiểm chứng
+## 5. Quy tắc đã tuân thủ
 
-```bash
-cd backend
-mvn -q -DskipTests test-compile   # PASS
-mvn test                          # 74 tests, 0 failures, 0 errors
-```
+- Không sửa source code website (`frontend/`, `backend/src/main/`).
+- Không nhúng locator trực tiếp trong test class; locator nằm trong Page Object.
+- Không dùng `Thread.sleep()`; mọi chờ đợi dùng `WebDriverWait`.
+- Locator ưu tiên `id`, sau đó class/selector thực tế có trong DOM.
 
-Kiểm tra Chrome trên máy local (02/12/2026):
+## 6. Kết quả Tuần 3 (đã chạy thật)
 
-| Hạng mục | Kết quả |
-| :--- | :--- |
-| Chrome | `158.0.8127.37` tại `C:\Program Files\Google\Chrome\Application\chrome.exe` |
-| ChromeDriver | Selenium Manager tự tải `158.0.8127.91` |
-| Chạy có giao diện | PASS — `DriverSmokeTest` 1/1 |
-| Chạy headless | PASS — `-Dheadless=true` 1/1 |
-| `Thread.sleep()` | Không sử dụng; chỉ dùng `WebDriverWait` |
-
-## 6. Phần AI sinh và phần tự điều chỉnh
-
-- AI sinh toàn bộ khung Page Object và locator dựa trên HTML/JS thực tế.
-- Sinh viên rà soát lại locator, bổ sung tiếng Việt trong comment và xác nhận
-  website không có chức năng Product để đổi `ProductPage` thành `PuzzlePage`.
-- Đã thêm `DriverSmokeTest` để xác nhận hạ tầng Chrome/WebDriverWait hoạt động.
-  Các kịch bản nghiệp vụ (Login/Register/Puzzle) sẽ được bổ sung ở Tuần 4.
+- `DriverSmokeTest`: PASS (1/1).
+- Bộ UI Tuần 3: **20 pass / 0 fail / 0 error**.
+- Không có file `frontend/` nào bị sửa.
+- Ghi chú: khi bảo vệ cần mở Chrome thật và quay video/chụp màn hình trên máy người dùng.
 
 ---
 
-# AI Log 03 (tiếp) — Selenium UI Tests (Tuần 4)
+# AI Log 03 (tiếp) — Nâng cấp TestNG (Tuần 4)
 
-## 7. Prompt yêu cầu
+## 7. Prompt nâng cấp Tuần 4
 
-> "Hoàn thiện TUẦN 4: viết Selenium UI test trong `tests/` dùng các Page Class đã có.
-> Kiểm thử mở website, điều hướng và chức năng thực tế. Dùng JUnit 5 và `WebDriverWait`,
-> tuyệt đối không dùng `Thread.sleep()`. Chạy trên Chrome local, sửa mọi lỗi phát sinh.
-> Báo cáo cấu trúc POM, danh sách test case, số lượng pass/fail và kết quả chạy thật;
-> Chrome phải tự mở và test phải chạy thành công."
+> "Tiếp tục dự án Selenium POM của Tuần 3. Nâng cấp testing framework sang TestNG:
+> kiểm tra pom.xml và cấu hình dependency TestNG tương thích Selenium WebDriver hiện tại,
+> chuyển các test class sang TestNG, tạo testng.xml để quản lý và chạy test.
+> Giữ nguyên cấu trúc Page Object Model, không ảnh hưởng source code website.
+> Áp dụng `groups = "smoke"`, `dependsOnMethods`, `@DataProvider` (dữ liệu hợp lệ/không hợp lệ),
+> `ITestListener` chụp ảnh khi fail. Ghi log AI và báo cáo kết quả chạy thật."
 
-## 8. Phân tích bổ sung
+## 8. Cấu hình TestNG
 
-- `HomePage` chưa có → thêm Page Object cho trang chủ và navbar khách.
-- `PuzzlePage` cần thêm helper đọc dữ liệu từng dòng (language/difficulty/link),
-  mở menu lọc và đọc option.
-- Trang puzzle khởi tạo component sau sự kiện `deps-ready`; sự kiện này chỉ bắn sau khi
-  `core.js` nạp xong Firebase từ `gstatic.com`. Nếu mạng chậm, bảng chưa render kịp.
-- Các dòng bảng có animation `ptFadeIn` (opacity 0 → 1) nên `getText()` có thể trả rỗng
-  ngay sau khi render.
-- Link cuối form đăng ký nằm sát mép dưới viewport, Chrome báo
-  `ElementClickInterceptedException`.
-- Website không có backend/MySQL chạy sẵn trong lúc test, nên các test dữ liệu puzzle
-  dùng API công khai `window.puzzleTable.setData(...)` và stub `window.fetch`.
+- **TestNG 7.10.2** (tương thích JDK 21) + Selenium 4.20.0.
+- `backend/pom.xml`:
+  - Giữ `maven-surefire-plugin` (JUnit Platform) để **không mất bộ unit test JUnit 5** của controller.
+  - Thêm `maven-failsafe-plugin` + dependency `surefire-testng`, trỏ tới `../testng.xml`.
+  - Bind Failsafe vào phase `test` (`integration-test` + `verify`) để `mvn test` chạy cả JUnit và TestNG.
+  - Truyền `screenshot.dir` = `${project.basedir}/../screenshots`.
+- `testng.xml` (thư mục gốc):
+  - Đăng ký listener `ui.listeners.TestListener`.
+  - Một suite, `parallel="none"`.
+  - Một `<test name="DevClimb UI Tests">` gồm nhóm `smoke` + `regression` để mỗi method chỉ chạy một lần trong full suite.
+  - Có thể chạy riêng bằng `-Dgroups=smoke` hoặc `-Dgroups=regression`.
 
-## 9. File thêm/sửa trong Tuần 4
+## 9. Các thay đổi chính (Tuần 4)
 
-```text
-backend/src/test/java/ui/
-├── base/
-│   ├── DriverFactory.java              # + chặn CDN ngoài, giữ Chrome headed/headless
-│   ├── BaseUiTest.java                 # + @ExtendWith(FrontendServerExtension)
-│   └── FrontendServerExtension.java    # MỚI: static server cho frontend/ tại :5500
-├── pages/
-│   ├── BasePage.java                   # + cuộn element vào viewport, JS click dự phòng
-│   ├── HomePage.java                   # MỚI: navbar, hero, điều hướng Login/Puzzles
-│   ├── PuzzlePage.java                 # + helper dòng dữ liệu và menu lọc
-│   └── README.md                       # cập nhật locator/nghiệp vụ
-└── tests/
-    ├── HomePageTest.java               # MỚI: 3 test
-    ├── LoginPageTest.java              # MỚI: 4 test
-    ├── RegisterPageTest.java           # MỚI: 3 test
-    ├── PuzzlePageTest.java             # MỚI: 9 test
-    └── README.md                       # kế hoạch, lệnh chạy, kết quả
+| File | Thay đổi |
+|---|---|
+| `backend/pom.xml` | Thêm TestNG + Failsafe (provider TestNG, đọc `testng.xml`) |
+| `testng.xml` | Tạo suite TestNG, listener, groups smoke/regression, 5 class UI |
+| `backend/src/test/java/ui/base/BaseUiTest.java` | Chuyển sang TestNG lifecycle (`@BeforeSuite`, `@BeforeMethod`, `@AfterMethod`), thêm `getDriver()` cho listener |
+| `backend/src/test/java/ui/base/FrontendServer.java` | Tạo static server phục vụ `frontend/` (thay JUnit extension) |
+| `backend/src/test/java/ui/base/FrontendServerExtension.java` | Xoá (JUnit 5 extension, không dùng nữa) |
+| `backend/src/test/java/ui/listeners/TestListener.java` | Triển khai `ITestListener`, chụp ảnh khi FAIL |
+| `backend/src/test/java/ui/tests/*.java` | Chuyển annotation/assertion sang TestNG, thêm groups/dependsOnMethods/DataProvider |
+| `backend/src/test/java/ui/tests/README.md` | Cập nhật cấu trúc, kỹ thuật, lệnh chạy, kết quả |
+| `docs/ai-logs/03_selenium_pom_ai.md` | Ghi lại cấu hình/kỹ thuật/kết quả thực tế |
+
+Không sửa Page Object (`ui.pages`) và không sửa `frontend/`.
+
+## 10. Cách sử dụng TestNG trong dự án
+
+### 10.1 `groups = "smoke"`
+
+- Dùng cho test nền/kiểm tra nhanh: mở Chrome, trang chủ load, form login/register hiển thị, cấu trúc bảng puzzle.
+- Ví dụ: `@Test(groups = "smoke", ...)`
+- Chạy riêng:
+
+```bash
+cd backend
+mvn test-compile failsafe:integration-test failsafe:verify -Dgroups=smoke
 ```
 
-## 10. Danh sách test case
+### 10.2 `dependsOnMethods`
 
-| # | Lớp test | Test | Kỳ vọng |
-| :---: | :--- | :--- | :--- |
-| 1 | `DriverSmokeTest` | `chromeOpensAndWaitWorks` | Chrome mở, `WebDriverWait` chạy |
-| 2 | `HomePageTest` | `homePageLoads` | Đúng URL, title chứa DEVCLIMB, logo + 5 mục navbar |
-| 3 | `HomePageTest` | `navigateToLoginFromNavbar` | Bấm LOGIN → `login.html` |
-| 4 | `HomePageTest` | `navigateToPuzzlesFromNavbar` | Bấm PUZZLES → `puzzle/index.html` |
-| 5 | `LoginPageTest` | `loginPageDisplaysForm` | Đủ form, placeholder, nút Authenticate/Google/GitHub |
-| 6 | `LoginPageTest` | `submittingEmptyFormShowsError` | Hiện lỗi, vẫn ở trang login |
-| 7 | `LoginPageTest` | `registerLinkNavigatesToRegisterPage` | Sang `register.html` |
-| 8 | `LoginPageTest` | `forgotPasswordLinkNavigatesToForgotPasswordPage` | Sang `forgot-password.html` |
-| 9 | `RegisterPageTest` | `registerPageDisplaysForm` | Đủ 4 trường + nút Register |
-| 10 | `RegisterPageTest` | `mismatchedPasswordsShowValidationError` | Lỗi đúng `Passwords do not match` |
-| 11 | `RegisterPageTest` | `loginLinkNavigatesToLoginPage` | Quay lại `login.html` |
-| 12 | `PuzzlePageTest` | `puzzlePageDisplaysTableStructure` | Heading, search, 4 cột, 2 bộ lọc |
-| 13 | `PuzzlePageTest` | `difficultyFilterShowsExpectedOptions` | `None/Easy/Medium/Hard` |
-| 14 | `PuzzlePageTest` | `languageFilterShowsExpectedOptions` | `None/Python/Javascript/PHP` |
-| 15 | `PuzzlePageTest` | `tableRendersRowsAndLinks` | 2 dòng đúng title/language/difficulty + link `solve?id=1` |
-| 16 | `PuzzlePageTest` | `paginationReflectsCurrentPage` | Đủ First/Prev/1-3/Next/Last, active = 2 |
-| 17 | `PuzzlePageTest` | `nextPageUpdatesActivePage` | Bấm Next → active = 2, có dữ liệu |
-| 18 | `PuzzlePageTest` | `searchFiltersRowsByTitle` | Tìm "Binary" → còn "Binary Search" |
-| 19 | `PuzzlePageTest` | `difficultyFilterRendersMatchingRows` | Lọc Easy → chỉ còn 2 bài Easy |
-| 20 | `PuzzlePageTest` | `emptySearchShowsEmptyState` | Hiện `.pt-empty` + `No puzzles found.` |
+- Dùng để test phụ thuộc chỉ chạy khi test nền PASS.
+- Ví dụ:
+  - `loginWithAccountsFollowsExpectedOutcome` phụ thuộc `loginPageDisplaysForm`
+  - `registerWithAccountsFollowsExpectedOutcome` phụ thuộc `registerPageDisplaysForm`
+  - Các test lọc/tìm kiếm/phân trang puzzle phụ thuộc test render bảng nền
+- Lợi ích: tránh fail dây chuyền do trang/form chưa load.
 
-## 11. Lỗi gặp và cách sửa
+### 10.3 `@DataProvider` (có dữ liệu hợp lệ và không hợp lệ)
 
-| Lỗi | Nguyên nhân | Cách sửa |
-| :--- | :--- | :--- |
-| Heading trả `INITIALIZE ACCOUNT` thay vì `Initialize Account` | CSS `text-transform: uppercase` | So sánh `equalsIgnoreCase` |
-| `ElementClickInterceptedException` ở link "Authenticate here" | Link sát mép dưới viewport | `BasePage.click()` cuộn vào giữa + JS click dự phòng |
-| `getText()` của dòng đầu rỗng | Animation `ptFadeIn` đang ở opacity thấp | Đọc thêm `textContent` khi `getText()` rỗng |
-| `visibilityOfElementLocated(#puzzle-table)` timeout khi chạy full suite | `deps-ready` chờ Firebase/GSAP từ CDN, mạng chậm | `DriverFactory` chặn CDN ngoài bằng CDP `Network.setBlockedURLs` |
-| Bấm Next nhưng test đọc nhầm trang | fetch bất đồng bộ | Chờ element cũ stale + `waitForTableData()` |
+- `LoginPageTest.loginAccounts` (4 bộ dữ liệu):
+  - `ghost@devclimb.test` / sai mật khẩu → **không hợp lệ** (tài khoản không tồn tại)
+  - `locked@devclimb.test` / sai mật khẩu → **không hợp lệ** (tài khoản bị khoá)
+  - `admin@devclimb.test` / sai mật khẩu → **không hợp lệ** (sai mật khẩu)
+  - `member@devclimb.test` / `Secret123!` → **hợp lệ** (stub trả success, chuyển tới `/frontend/pages/user/home/index.html`)
+- `RegisterPageTest.registrationAccounts` (3 bộ dữ liệu):
+  - Mật khẩu xác nhận không khớp → **không hợp lệ** (validate phía client)
+  - Email đã tồn tại → **không hợp lệ**
+  - `fresh@example.com` + mật khẩu hợp lệ → **hợp lệ** (stub trả success, chuyển tới trang chủ người dùng)
+- Cách test hợp lệ/không hợp lệ mà không cần Firebase/backend thật:
+  - Stub `window.login` / `window.register` (hàm thật của frontend service) bằng `JavascriptExecutor`.
+  - Với case hợp lệ, stub thêm `getMe`/`checkAuth` qua CDP `Page.addScriptToEvaluateOnNewDocument` để trang `user/home` không bị redirect ngược về login.
+  - Form, validate và logic điều hướng vẫn là code thật của website.
 
-## 12. Kết quả chạy thật (02/12/2026)
+### 10.4 `ITestListener` (tự động chụp ảnh khi test FAIL)
+
+- File: `backend/src/test/java/ui/listeners/TestListener.java`
+- Đăng ký trong `testng.xml`:
+
+```xml
+<listeners>
+    <listener class-name="ui.listeners.TestListener"/>
+</listeners>
+```
+
+- Cách triển khai:
+  - Implement `ITestListener`, override `onTestFailure(ITestResult result)`.
+  - Lấy `WebDriver` từ `BaseUiTest.getDriver()`.
+  - Chụp ảnh bằng `TakesScreenshot`.
+  - Tạo thư mục `screenshots/` nếu chưa có.
+  - Tên file: `TenClass_TenMethod_yyyyMMdd_HHmmss_SSS.png` (dễ nhận biết theo test case, tránh ghi đè).
+- Kiểm chứng thực tế (có chủ đích tạo FAIL):
+  - Tạo tạm test probe `ListenerScreenshotProbeTest#screenshotListenerProbe` với `Assert.fail(...)`.
+  - Chạy TestNG suite probe có listener.
+  - Kết quả: ảnh được tạo tại `screenshots/ListenerScreenshotProbeTest_screenshotListenerProbe_20261207_222157_229.png` (11.842 bytes, 22:21:57 07/12/2026).
+  - Sau đó đã xoá test probe và khôi phục `testng.xml` gốc.
+
+## 11. Kết quả chạy kiểm thử thực tế
+
+### 11.1 Chạy TestNG UI suite (07/12/2026)
+
+Lệnh:
+
+```bash
+cd backend
+mvn test-compile failsafe:integration-test failsafe:verify
+```
+
+Kết quả thực tế:
 
 ```text
-[INFO] Running ui.tests.DriverSmokeTest
-[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
-[INFO] Running ui.tests.HomePageTest
-[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0
-[INFO] Running ui.tests.LoginPageTest
-[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0
-[INFO] Running ui.tests.PuzzlePageTest
-[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0
-[INFO] Running ui.tests.RegisterPageTest
-[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0
-[INFO] Tests run: 93, Failures: 0, Errors: 0, Skipped: 0
+[INFO] --- failsafe:3.2.5:integration-test (default-cli) @ devclimb-backend ---
+[INFO] Running TestSuite
+[INFO] Tests run: 26, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 35.13 s -- in TestSuite
+[INFO] Tests run: 26, Failures: 0, Errors: 0, Skipped: 0
+[INFO] --- failsafe:3.2.5:verify (default-cli) @ devclimb-backend ---
 [INFO] BUILD SUCCESS
 ```
 
+Báo cáo Failsafe (`backend/target/failsafe-reports/failsafe-summary.xml`): `completed=26, failures=0, errors=0, skipped=0`.
+
+Lần chạy lại sau khi rà soát tài liệu (22:50 ngày 07/12/2026): **26 pass / 0 fail / 0 error / 0 skipped**, thời gian 35,14 giây, `BUILD SUCCESS`.
+
+### 11.2 Chạy nhóm smoke / regression (đã chạy thực tế)
+
+```bash
+mvn test-compile failsafe:integration-test failsafe:verify -Dgroups=smoke
+# Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, BUILD SUCCESS
+
+mvn test-compile failsafe:integration-test failsafe:verify -Dgroups=regression
+# Tests run: 23, Failures: 0, Errors: 0, Skipped: 0, BUILD SUCCESS
+# (18 regression + 5 smoke là điều kiện dependsOnMethods)
+```
+
+Chạy lại ngày 07/12/2026 (22:49): smoke **8/0/0/0**, regression **23/0/0/0**, đều `BUILD SUCCESS`.
+
+### 11.3 Chạy toàn bộ `mvn test` (JUnit + TestNG) (đã chạy thực tế 07/12/2026)
+
+```text
+[INFO] Tests run: 93, Failures: 0, Errors: 0, Skipped: 0   (Surefire - JUnit 5 controller)
+[INFO] Tests run: 26, Failures: 0, Errors: 0, Skipped: 0   (Failsafe - TestNG UI suite)
+[INFO] BUILD SUCCESS
+```
+
+Tổng: **119 pass / 0 fail / 0 error / 0 skipped**.
+
+Lần chạy lại ngày 07/12/2026 (22:51): Surefire **93/0/0/0**, Failsafe **26/0/0/0**, tổng **119 pass**, `BUILD SUCCESS`.
+
+> Lưu ý: 4 file `Admin*ControllerTest.java` đang untracked (không thuộc phạm vi Tuần 4). Nếu không tính 4 file này, bộ JUnit là 73 test và tổng là **99 pass** (73 + 26).
+
+### 11.4 Bảng tóm tắt
+
 | Hạng mục | Kết quả |
-| :--- | :--- |
-| Toàn bộ test (backend + UI) | **93 pass / 0 fail / 0 error** |
-| Test UI | **20 pass / 0 fail** |
-| Chạy lặp | 3 lần liên tiếp đều PASS |
-| Chrome | `158.0.8127.37`, mở tự động có giao diện |
-| `Thread.sleep()` | Không sử dụng; chỉ `WebDriverWait` |
+|---|---|
+| UI suite TestNG (`testng.xml`) | **26 pass / 0 fail / 0 error / 0 skipped** |
+| Smoke | **8 pass / 0 fail / 0 skipped** |
+| Regression | **23 pass / 0 fail / 0 skipped** (18 regression + 5 smoke điều kiện) |
+| JUnit controller (khi có 4 file Admin untracked) | **93 pass / 0 fail / 0 error / 0 skipped** |
+| Tổng `mvn test` (trạng thái working tree hiện tại) | **119 pass / 0 fail / 0 error / 0 skipped** |
+| Listener screenshot khi fail | **Đã kiểm chứng** (có ảnh probe trong `screenshots/`) |
+| `Thread.sleep()` | Không sử dụng |
 
-## 13. Phần AI sinh và phần tự điều chỉnh
+## 12. Ghi chú
 
-- AI sinh toàn bộ test class, helper Page Object và extension tự chạy frontend.
-- AI chẩn đoán lỗi bằng `elementFromPoint`/`getComputedStyle` trong trình duyệt
-  (không đoán mò), rồi sửa đúng nguyên nhân.
-- Sinh viên cần rà soát lại: chạy `mvn test` trên máy mình, xác nhận Chrome mở,
-  và đối chiếu test case với yêu cầu môn học trước khi nộp.
-
+- Không sửa source code website (`frontend/`).
+- Không sửa Page Object logic nghiệp vụ; chỉ nâng cấp test framework/lifecycle.
+- Nếu cần commit đúng phạm vi Tuần 4, không stage 4 file `Admin*ControllerTest.java` đang untracked.
+- File này được lưu bằng UTF-8, không có BOM, để hiển thị đúng tiếng Việt trên GitHub và các editor.
