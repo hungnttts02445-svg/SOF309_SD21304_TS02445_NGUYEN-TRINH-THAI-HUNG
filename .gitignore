@@ -15,6 +15,7 @@ Thumbs.db
 
 # Java / Maven / Gradle
 target/
+test-output/
 build/
 bin/
 *.class
