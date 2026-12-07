@@ -3,6 +3,8 @@
 > Giảng viên hướng dẫn: **ThS. Trần Quang Bình (binhtq7 - Thầy Mười Giáo)**  
 > 📖 [Xem Cẩm nang hướng dẫn chi tiết từng tuần (Tuần 1 đến Tuần 6)](./docs/HUONG_DAN_CHI_TIET_6_TUAN.md)
 
+[![CI Automation Test Suite](https://github.com/hungnttts02445-svg/SOF309_SD21304_TS02445_NGUYEN-TRINH-THAI-HUNG/actions/workflows/test.yml/badge.svg)](https://github.com/hungnttts02445-svg/SOF309_SD21304_TS02445_NGUYEN-TRINH-THAI-HUNG/actions/workflows/test.yml)
+
 ---
 
 ## 📌 PHẦN I. SƠ ĐỒ LUỒNG THỰC HIỆN (TIMELINE FLOW)
@@ -29,6 +31,24 @@ flowchart LR
 | **Tuần 5**<br>*(30/11 - 06/12)*<br>**Gặp Buổi 5** | • Cấu hình CI/CD với **GitHub Actions** (`.github/workflows/test.yml`) (**Xong Y5**).<br>• Chạy test chế độ Chrome Headless trên Ubuntu.<br>• Upload báo cáo kiểm thử & ảnh chụp lỗi lên tab **Artifacts**.<br>• Đưa stack trace lỗi cho AI phân tích debug (Y6). | • Tab **Actions** trên GitHub sáng đèn **Xanh (Pass)**.<br>• Tải được file zip báo cáo trong Artifacts.<br>• File `docs/ai-logs/04_debug_logs_ai.md`. | **Chủ Nhật (06/12)**<br>Nộp link tab GitHub Actions báo Xanh. |
 | **Tuần 6**<br>*(07/12)*<br>**Gặp Buổi 6 (Tổng kết)** | • Nhờ AI code review và tối ưu mã nguồn test (Y6).<br>• Rà soát đủ các file trong thư mục `docs/ai-logs/` để **đạt điểm A**.<br>• Chuẩn bị Slide thuyết trình bảo vệ (PowerPoint/PDF). | • Đầy đủ 6 file trong `docs/ai-logs/`.<br>• File nén `.zip` nộp bài lưu trữ.<br>• Slide thuyết trình sẵn sàng bảo vệ. | **Thứ 4 (09/12)**<br>Nộp file zip và Slide bảo vệ. |
 | **Tuần 7**<br>*(11/12, 14/12, 16/12)* | **BẢO VỆ ASSIGNMENT CHÍNH THỨC TRƯỚC GIẢNG VIÊN** | • Thuyết trình Slide (3 phút).<br>• Demo test chạy tự động (3 phút).<br>• Vấn đáp trực tiếp với Giảng viên. | **Bảo vệ tại lớp** |
+
+### ✅ Trạng thái thực hiện Tuần 5 (07/12/2026)
+
+| Hạng mục | Kết quả thật |
+| :--- | :--- |
+| Workflow | `.github/workflows/test.yml` — `CI Automation Test Suite` |
+| Chạy local | **93 JUnit + 8 TestNG smoke = 101 pass**, `BUILD SUCCESS` |
+| Chạy trên GitHub Actions | Run [`47864831041`](https://github.com/hungnttts02445-svg/SOF309_SD21304_TS02445_NGUYEN-TRINH-THAI-HUNG/actions/runs/47864831041) — **success** |
+| Artifact | `test-execution-results` (114.762 bytes): Surefire + Failsafe reports, `screenshots/` |
+| Trình duyệt CI | Chrome headless trên `ubuntu-latest`, JDK 21 |
+| AI log | `docs/ai-logs/04_debug_logs_ai.md`, `docs/ai-logs/05_github_actions_ai.md` |
+
+```bash
+# Chạy đúng chuỗi CI từ thư mục gốc repo
+mvn -B -f backend/pom.xml clean test-compile
+mvn -B -f backend/pom.xml surefire:test
+mvn -B -f backend/pom.xml failsafe:integration-test failsafe:verify -Dgroups=smoke -Dheadless=true
+```
 
 ---
 

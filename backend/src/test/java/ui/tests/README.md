@@ -111,6 +111,19 @@ mvn test -Dbase.url=http://127.0.0.1:5501
 mvn test -Dblock.thirdparty=false
 ```
 
+### Chạy đúng chuỗi CI (từ thư mục gốc repo)
+
+```bash
+mvn -B -f backend/pom.xml clean test-compile
+mvn -B -f backend/pom.xml surefire:test
+mvn -B -f backend/pom.xml failsafe:integration-test failsafe:verify -Dgroups=smoke -Dheadless=true
+```
+
+Workflow `.github/workflows/test.yml` chạy đúng chuỗi này trên `ubuntu-latest`
+với JDK 21 và Chrome headless, sau đó upload `backend/target/surefire-reports/`,
+`backend/target/failsafe-reports/` và `screenshots/` thành artifact
+`test-execution-results`.
+
 Có thể mở trực tiếp `testng.xml` bằng IntelliJ/VS Code để chạy suite TestNG.
 Ảnh lỗi được lưu mặc định vào `screenshots/` ở thư mục gốc dự án; đổi bằng
 `-Dscreenshot.dir=...`.

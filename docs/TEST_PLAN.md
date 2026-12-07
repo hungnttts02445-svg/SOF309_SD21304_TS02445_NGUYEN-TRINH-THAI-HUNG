@@ -121,6 +121,15 @@
 
 **Lưu ý bảo mật:** các tệp `persistence.xml`, `db.properties`, `firebase-service-account.json`, `r2.properties`, `ca-truststore.jks`, `frontend/utils/constants.js` không được đưa lên Git. Khi chạy CI, dùng GitHub Secrets.
 
+### 6.1. CI/CD với GitHub Actions (Y5)
+
+- Workflow: `.github/workflows/test.yml` — chạy khi push/pull request lên `main`/`master` và cho phép `workflow_dispatch`.
+- Runner: `ubuntu-latest`, JDK 21 (Temurin), Maven cache.
+- Các bước: compile → `surefire:test` (JUnit) → Failsafe `-Dgroups=smoke -Dheadless=true` (TestNG UI) → upload artifact.
+- Chrome chạy headless; `CI=true` và `-Dheadless=true` kích hoạt `--headless=new`, `--no-sandbox`, `--disable-dev-shm-usage`.
+- Artifact `test-execution-results` gồm `backend/target/surefire-reports/`, `backend/target/failsafe-reports/` và `screenshots/`.
+- Kết quả thật ngày 07/12/2026: run [`47864831041`](https://github.com/hungnttts02445-svg/SOF309_SD21304_TS02445_NGUYEN-TRINH-THAI-HUNG/actions/runs/47864831041) — **success**, artifact 114.762 bytes.
+
 ---
 
 ## 7. DỮ LIỆU KIỂM THỬ
