@@ -59,6 +59,7 @@ mvn -B -f backend/pom.xml failsafe:integration-test failsafe:verify -Dgroups=smo
 | Assertion đã siết | 10 vị trí UI đổi sang `assertEquals` có message; 1 vị trí controller đổi sang `assertTrue` |
 | Chạy local (full) | **93 JUnit + 26 TestNG = 119 lượt pass**, `BUILD SUCCESS` |
 | Chạy CI (smoke) | **93 JUnit + 8 TestNG smoke = 101 lượt pass** |
+| GitHub Actions (Tuần 6) | Run [`49194494937`](https://github.com/hungnttts02445-svg/SOF309_SD21304_TS02445_NGUYEN-TRINH-THAI-HUNG/actions/runs/49194494937) — **success** |
 | AI logs | Đủ **6/6** file `docs/ai-logs/01..06` |
 | Slide bảo vệ | `docs/slides/SOF309_TS02445_NguyenTrinhThaiHung_SlideBaoVe.pptx` (10 slide) |
 | Đóng gói | `TS02445_NguyenTrinhThaiHung_SOF309_Assignment.zip` |
