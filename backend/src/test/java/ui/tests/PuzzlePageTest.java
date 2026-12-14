@@ -8,6 +8,7 @@ import ui.pages.PuzzlePage;
 
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 import static org.testng.Assert.assertEquals;
@@ -35,16 +36,16 @@ public class PuzzlePageTest extends BaseUiTest {
             description = "Trang Puzzles hien thi dung cau truc bang va bo loc")
     public void puzzlePageDisplaysTableStructure() {
         assertTrue(puzzlePage.isLoaded(), "Phai o trang puzzle/index.html");
-        assertTrue(puzzlePage.getHeading().equalsIgnoreCase("Puzzles"),
+        assertEquals(puzzlePage.getHeading().toLowerCase(Locale.ROOT), "Puzzles".toLowerCase(Locale.ROOT),
                 "Heading phai la Puzzles nhung la: " + puzzlePage.getHeading());
         assertEquals(puzzlePage.getSearchPlaceholder(), "Search puzzles...");
         assertTrue(puzzlePage.isSearchBoxDisplayed());
         assertTextsIgnoreCase(List.of("#", "Title", "Language", "Difficulty"),
                 puzzlePage.getColumnHeaders());
         assertEquals(puzzlePage.getFilterCount(), 2);
-        assertTrue(puzzlePage.getFilterText(1).equalsIgnoreCase("Difficulty"),
+        assertEquals(puzzlePage.getFilterText(1).toLowerCase(Locale.ROOT), "Difficulty".toLowerCase(Locale.ROOT),
                 "Filter 1 phai la Difficulty nhung la: " + puzzlePage.getFilterText(1));
-        assertTrue(puzzlePage.getFilterText(2).equalsIgnoreCase("Language"),
+        assertEquals(puzzlePage.getFilterText(2).toLowerCase(Locale.ROOT), "Language".toLowerCase(Locale.ROOT),
                 "Filter 2 phai la Language nhung la: " + puzzlePage.getFilterText(2));
     }
 
@@ -123,7 +124,7 @@ public class PuzzlePageTest extends BaseUiTest {
         renderRows(samplePuzzles(), 1, 1);
         puzzlePage.selectDifficulty("Easy");
 
-        assertTrue(puzzlePage.getFilterText(1).equalsIgnoreCase("Easy"),
+        assertEquals(puzzlePage.getFilterText(1).toLowerCase(Locale.ROOT), "Easy".toLowerCase(Locale.ROOT),
                 "Filter Difficulty phai la Easy nhung la: " + puzzlePage.getFilterText(1));
         assertEquals(puzzlePage.getRowTitles(), List.of("Two Sum", "Valid Parentheses"));
         assertEquals(puzzlePage.getRowDifficulties(), List.of("Easy", "Easy"));

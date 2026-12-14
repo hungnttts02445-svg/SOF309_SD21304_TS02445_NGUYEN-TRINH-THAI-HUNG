@@ -151,7 +151,7 @@ class UserSearchControllerTest {
         assertEquals(7, item.get("userId").asInt());
         assertEquals("Alice", item.get("displayName").asText());
         assertEquals("alice.png", item.get("avatar").asText());
-        assertEquals(true, item.get("isAdmin").asBoolean());
+        assertTrue(item.get("isAdmin").asBoolean(), "isAdmin phai duoc map thanh true");
         assertEquals("Team A", item.get("groupName").asText());
         assertEquals(120, item.get("totalScore").asInt());
         assertEquals(9, item.get("totalPuzzles").asInt());

@@ -8,7 +8,9 @@ import ui.pages.LoginPage;
 import ui.pages.PuzzlePage;
 
 import java.util.List;
+import java.util.Locale;
 
+import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertTrue;
 
 /**
@@ -39,7 +41,7 @@ public class HomePageTest extends BaseUiTest {
         LoginPage loginPage = homePage.clickLogin();
 
         assertTrue(loginPage.isLoaded(), "Phai o trang login.html");
-        assertTrue(loginPage.getHeading().equalsIgnoreCase("System Login"),
+        assertEquals(loginPage.getHeading().toLowerCase(Locale.ROOT), "System Login".toLowerCase(Locale.ROOT),
                 "Heading phai la System Login nhung la: " + loginPage.getHeading());
     }
 
@@ -49,7 +51,7 @@ public class HomePageTest extends BaseUiTest {
         PuzzlePage puzzlePage = homePage.clickPuzzles();
 
         assertTrue(puzzlePage.isLoaded(), "Phai o trang puzzle/index.html");
-        assertTrue(puzzlePage.getHeading().equalsIgnoreCase("Puzzles"),
+        assertEquals(puzzlePage.getHeading().toLowerCase(Locale.ROOT), "Puzzles".toLowerCase(Locale.ROOT),
                 "Heading phai la Puzzles nhung la: " + puzzlePage.getHeading());
     }
 }

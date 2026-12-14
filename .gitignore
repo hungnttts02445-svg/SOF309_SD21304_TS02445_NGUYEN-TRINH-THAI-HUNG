@@ -47,3 +47,8 @@ constants.js
 .impeccable/
 opencode.json
 graphify-out/
+
+# Slide bao ve cua sinh vien (khong phai tai lieu giang vien)
+!docs/slides/*.pptx
+!docs/slides/*.pdf
+

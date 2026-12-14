@@ -50,6 +50,29 @@ mvn -B -f backend/pom.xml surefire:test
 mvn -B -f backend/pom.xml failsafe:integration-test failsafe:verify -Dgroups=smoke -Dheadless=true
 ```
 
+### ✅ Trạng thái thực hiện Tuần 6 (14/12/2026)
+
+| Hạng mục | Kết quả thật |
+| :--- | :--- |
+| AI code review | `docs/ai-logs/06_code_review_ai.md` — 10 phát hiện, phân loại Critical → Info |
+| Code chết đã xoá | `backend/src/main/test/` (3 file template, Maven không hề biên dịch) |
+| Assertion đã siết | 10 vị trí UI đổi sang `assertEquals` có message; 1 vị trí controller đổi sang `assertTrue` |
+| Chạy local (full) | **93 JUnit + 26 TestNG = 119 lượt pass**, `BUILD SUCCESS` |
+| Chạy CI (smoke) | **93 JUnit + 8 TestNG smoke = 101 lượt pass** |
+| AI logs | Đủ **6/6** file `docs/ai-logs/01..06` |
+| Slide bảo vệ | `docs/slides/SOF309_TS02445_NguyenTrinhThaiHung_SlideBaoVe.pptx` (10 slide) |
+| Đóng gói | `TS02445_NguyenTrinhThaiHung_SOF309_Assignment.zip` |
+| Source sản phẩm | Không sửa `frontend/` và `backend/src/main/java/` |
+
+**Checklist nghiệm thu Tuần 6:**
+
+- [x] **6.1** Nhờ AI code review và tối ưu mã test → log `06_code_review_ai.md`.
+- [x] **6.2** Đủ 6 file minh chứng AI trong `docs/ai-logs/`.
+- [x] **6.3** Slide PowerPoint bảo vệ (10 slide, đúng 7 mục yêu cầu).
+- [x] **6.4** File `.zip` nộp bài đã đóng gói.
+- [x] Giữ bộ test xanh sau tối ưu: 119/119 local, 101/101 trên CI.
+- [x] Commit nhánh `main` với thông điệp `tuan6`.
+
 ---
 
 ## 🚀 PHẦN III. HƯỚNG DẪN 5 BƯỚC TÍCH HỢP WEB CÓ SẴN VÀO REPO

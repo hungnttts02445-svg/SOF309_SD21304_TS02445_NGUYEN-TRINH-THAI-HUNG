@@ -10,6 +10,7 @@ import ui.pages.LoginPage;
 import ui.pages.RegisterPage;
 
 import java.util.Map;
+import java.util.Locale;
 
 import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertFalse;
@@ -41,7 +42,7 @@ public class LoginPageTest extends BaseUiTest {
             description = "Trang dang nhap hien thi day du form va nut OAuth")
     public void loginPageDisplaysForm() {
         assertTrue(loginPage.isLoaded(), "Phai o trang login.html");
-        assertTrue(loginPage.getHeading().equalsIgnoreCase("System Login"),
+        assertEquals(loginPage.getHeading().toLowerCase(Locale.ROOT), "System Login".toLowerCase(Locale.ROOT),
                 "Heading phai la System Login nhung la: " + loginPage.getHeading());
         assertEquals(loginPage.getEmailPlaceholder(), "Enter email");
         assertEquals(loginPage.getPasswordPlaceholder(), "Enter password");
@@ -114,7 +115,7 @@ public class LoginPageTest extends BaseUiTest {
         RegisterPage registerPage = loginPage.clickRegisterLink();
 
         assertTrue(registerPage.isLoaded(), "Phai o trang register.html");
-        assertTrue(registerPage.getHeading().equalsIgnoreCase("Initialize Account"),
+        assertEquals(registerPage.getHeading().toLowerCase(Locale.ROOT), "Initialize Account".toLowerCase(Locale.ROOT),
                 "Heading phai la Initialize Account nhung la: " + registerPage.getHeading());
     }
 
