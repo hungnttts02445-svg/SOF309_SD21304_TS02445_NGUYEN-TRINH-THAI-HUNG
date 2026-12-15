@@ -87,10 +87,11 @@ public class AdminProgressController extends HttpServlet {
         p.setUserId(((Number) userIdObj).intValue());
         p.setPuzId(((Number) puzIdObj).intValue());
         p.setProgDate(body.get("progDate") != null
-            ? Timestamp.valueOf((String) body.get("progDate"))
-            : new Timestamp(System.currentTimeMillis()));
+                ? Timestamp.valueOf((String) body.get("progDate"))
+                : new Timestamp(System.currentTimeMillis()));
         p.setProgTime(body.get("progTime") != null
-            ? ((Number) body.get("progTime")).intValue() : null);
+                ? ((Number) body.get("progTime")).intValue()
+                : null);
         p.setProgCode((String) body.get("progCode"));
 
         progressDao.create(p);
@@ -113,7 +114,7 @@ public class AdminProgressController extends HttpServlet {
         try {
             int progId = Integer.parseInt(idParam.trim());
             Progress existing = progressDao.findByUserId(progId).stream()
-                .filter(p -> p.getProgId() == progId).findFirst().orElse(null);
+                    .filter(p -> p.getProgId() == progId).findFirst().orElse(null);
 
             if (existing == null) {
                 // Try to find by progId directly
@@ -122,9 +123,12 @@ public class AdminProgressController extends HttpServlet {
             }
 
             Map<String, Object> body = objectMapper.readValue(req.getReader(), Map.class);
-            if (body.containsKey("progTime")) existing.setProgTime(((Number) body.get("progTime")).intValue());
-            if (body.containsKey("progCode")) existing.setProgCode((String) body.get("progCode"));
-            if (body.containsKey("progDate")) existing.setProgDate(Timestamp.valueOf((String) body.get("progDate")));
+            if (body.containsKey("progTime"))
+                existing.setProgTime(((Number) body.get("progTime")).intValue());
+            if (body.containsKey("progCode"))
+                existing.setProgCode((String) body.get("progCode"));
+            if (body.containsKey("progDate"))
+                existing.setProgDate(Timestamp.valueOf((String) body.get("progDate")));
 
             progressDao.update(existing);
 
@@ -135,6 +139,7 @@ public class AdminProgressController extends HttpServlet {
             ResponseUtil.error(resp, 400, "Invalid id");
         }
     }
+    /*GET PUT PATCH DELETE POST */
 
     @Override
     protected void doDelete(HttpServletRequest req, HttpServletResponse resp)

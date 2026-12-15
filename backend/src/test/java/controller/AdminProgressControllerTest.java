@@ -21,6 +21,14 @@ import static org.mockito.Mockito.when;
 @ExtendWith(MockitoExtension.class)
 class AdminProgressControllerTest {
 
+    // userRepository
+    // user: username, userid, useremail, userpassword.
+    // user: "alice", 2, alice@gmail.com, 123456 < mock
+    // 1. ket noi truc tiep controlelrtest toi database -> Co nhieu data cung luc
+    // maf khong phai setup. Bat loi la se ton thoi gian connect, co the co du lieu
+    // nguy hiem trong qua trinh test.
+    // 2. su dung mock.
+
     @Mock
     private ProgressDao progressDao;
 
@@ -36,6 +44,8 @@ class AdminProgressControllerTest {
     void getByUser_returnsProgressRows() throws Exception {
         Progress progress = progress(8, 3, 12);
         when(progressDao.findByUserId(3)).thenReturn(List.of(progress));
+        boolean a = true;
+        float b = 2.3;
         ServletTestSupport.Request req = ServletTestSupport.request("/api/v1/admin/progress", null)
                 .withParameter("user", "3");
         ServletTestSupport.Response resp = ServletTestSupport.response();
@@ -49,6 +59,8 @@ class AdminProgressControllerTest {
         verify(progressDao).findByUserId(3);
     }
 
+    // lay user khong hop le < cach test
+    // tra ve 400 khong query < key qua
     @Test
     void getWithInvalidUser_returns400WithoutQuery() throws Exception {
         ServletTestSupport.Request req = ServletTestSupport.request("/api/v1/admin/progress", null)
@@ -80,6 +92,8 @@ class AdminProgressControllerTest {
         assertEquals("Progress created", resp.json().get("message").asText());
     }
 
+    // tao thieu truong bat buoc < cach test
+    // tra ve 400 < key qua
     @Test
     void postWithoutRequiredFields_returns400() throws Exception {
         ServletTestSupport.Request req = ServletTestSupport.request("/api/v1/admin/progress",
@@ -102,6 +116,9 @@ class AdminProgressControllerTest {
         ServletTestSupport.Response resp = ServletTestSupport.response();
 
         controller.doPut(req.mock, resp.mock);
+
+//assertEquals(expected, source);
+//expected == resource
 
         assertEquals(200, resp.status());
         assertEquals("Progress updated", resp.json().get("message").asText());

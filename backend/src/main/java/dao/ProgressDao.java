@@ -19,8 +19,8 @@ public class ProgressDao {
         EntityManager em = JpaUtils.getEntityManager();
         try {
             TypedQuery<Progress> q = em.createQuery(
-                "SELECT p FROM Progress p WHERE p.userId = :uid AND p.puzId = :pid",
-                Progress.class);
+                    "SELECT p FROM Progress p WHERE p.userId = :uid AND p.puzId = :pid",
+                    Progress.class);
             q.setParameter("uid", userId);
             q.setParameter("pid", puzId);
             List<Progress> existing = q.getResultList();
@@ -52,7 +52,7 @@ public class ProgressDao {
         EntityManager em = JpaUtils.getEntityManager();
         try {
             TypedQuery<Long> q = em.createQuery(
-                "SELECT COUNT(p) FROM Progress p WHERE p.userId = :uid", Long.class);
+                    "SELECT COUNT(p) FROM Progress p WHERE p.userId = :uid", Long.class);
             q.setParameter("uid", userId);
             return q.getSingleResult();
         } finally {
@@ -65,8 +65,8 @@ public class ProgressDao {
         EntityManager em = JpaUtils.getEntityManager();
         try {
             jakarta.persistence.Query q = em.createNativeQuery(
-                "SELECT COALESCE(SUM(p.puz_score), 0) FROM progress pr " +
-                "JOIN puzzle p ON pr.puz_id = p.puz_id WHERE pr.user_id = ?");
+                    "SELECT COALESCE(SUM(p.puz_score), 0) FROM progress pr " +
+                            "JOIN puzzle p ON pr.puz_id = p.puz_id WHERE pr.user_id = ?");
             q.setParameter(1, userId);
             return ((Number) q.getSingleResult()).intValue();
         } finally {
@@ -79,13 +79,13 @@ public class ProgressDao {
         EntityManager em = JpaUtils.getEntityManager();
         try {
             jakarta.persistence.Query q = em.createNativeQuery(
-                "SELECT COUNT(*) FROM (" +
-                "SELECT pr2.user_id FROM progress pr2 " +
-                "JOIN puzzle p2 ON pr2.puz_id = p2.puz_id " +
-                "JOIN user u2 ON pr2.user_id = u2.user_id " +
-                "WHERE u2.team_id = ? AND pr2.user_id != ? " +
-                "GROUP BY pr2.user_id HAVING SUM(p2.puz_score) > ?" +
-                ") t");
+                    "SELECT COUNT(*) FROM (" +
+                            "SELECT pr2.user_id FROM progress pr2 " +
+                            "JOIN puzzle p2 ON pr2.puz_id = p2.puz_id " +
+                            "JOIN user u2 ON pr2.user_id = u2.user_id " +
+                            "WHERE u2.team_id = ? AND pr2.user_id != ? " +
+                            "GROUP BY pr2.user_id HAVING SUM(p2.puz_score) > ?" +
+                            ") t");
             q.setParameter(1, teamId);
             q.setParameter(2, userId);
             q.setParameter(3, userScore);
@@ -97,12 +97,12 @@ public class ProgressDao {
 
     // Lấy danh sách puzzle đã hoàn thành có phân trang + lọc
     public List<Puzzle> getCompletedPuzzles(int userId, int page, int limit,
-                                             String search, String difficulty, String language) {
+            String search, String difficulty, String language) {
         EntityManager em = JpaUtils.getEntityManager();
         try {
             StringBuilder jpql = new StringBuilder(
-                "SELECT p FROM Puzzle p JOIN FETCH p.language, Progress pr " +
-                "WHERE p.puzId = pr.puzId AND pr.userId = :userId");
+                    "SELECT p FROM Puzzle p JOIN FETCH p.language, Progress pr " +
+                            "WHERE p.puzId = pr.puzId AND pr.userId = :userId");
             if (search != null && !search.trim().isEmpty()) {
                 jpql.append(" AND LOWER(p.puzTitle) LIKE LOWER(:search)");
             }
@@ -142,7 +142,7 @@ public class ProgressDao {
         EntityManager em = JpaUtils.getEntityManager();
         try {
             TypedQuery<Progress> q = em.createQuery(
-                "SELECT p FROM Progress p WHERE p.userId = :uid ORDER BY p.progDate DESC", Progress.class);
+                    "SELECT p FROM Progress p WHERE p.userId = :uid ORDER BY p.progDate DESC", Progress.class);
             q.setParameter("uid", userId);
             return q.getResultList();
         } finally {
@@ -155,7 +155,7 @@ public class ProgressDao {
         EntityManager em = JpaUtils.getEntityManager();
         try {
             TypedQuery<Progress> q = em.createQuery(
-                "SELECT p FROM Progress p WHERE p.puzId = :pid ORDER BY p.progDate DESC", Progress.class);
+                    "SELECT p FROM Progress p WHERE p.puzId = :pid ORDER BY p.progDate DESC", Progress.class);
             q.setParameter("pid", puzId);
             return q.getResultList();
         } finally {
@@ -168,7 +168,8 @@ public class ProgressDao {
         EntityManager em = JpaUtils.getEntityManager();
         try {
             TypedQuery<Progress> q = em.createQuery(
-                "SELECT p FROM Progress p WHERE p.userId = (SELECT u.userId FROM User u WHERE u.userEmail = :email)", Progress.class);
+                    "SELECT p FROM Progress p WHERE p.userId = (SELECT u.userId FROM User u WHERE u.userEmail = :email)",
+                    Progress.class);
             q.setParameter("email", email);
             return q.getResultList();
         } finally {
@@ -206,7 +207,8 @@ public class ProgressDao {
         try {
             em.getTransaction().begin();
             Progress p = em.find(Progress.class, progId);
-            if (p != null) em.remove(p);
+            if (p != null)
+                em.remove(p);
             em.getTransaction().commit();
         } finally {
             em.close();
@@ -230,7 +232,7 @@ public class ProgressDao {
         EntityManager em = JpaUtils.getEntityManager();
         try {
             jakarta.persistence.Query q = em.createNativeQuery(
-                "SELECT COUNT(*) FROM progress WHERE prog_date >= DATE_SUB(CURDATE(), INTERVAL ? DAY)");
+                    "SELECT COUNT(*) FROM progress WHERE prog_date >= DATE_SUB(CURDATE(), INTERVAL ? DAY)");
             q.setParameter(1, daysBack);
             return ((Number) q.getSingleResult()).longValue();
         } finally {
@@ -243,7 +245,7 @@ public class ProgressDao {
         EntityManager em = JpaUtils.getEntityManager();
         try {
             jakarta.persistence.Query q = em.createNativeQuery(
-                "SELECT COUNT(*) FROM progress WHERE DATE(prog_date) = CURDATE()");
+                    "SELECT COUNT(*) FROM progress WHERE DATE(prog_date) = CURDATE()");
             return ((Number) q.getSingleResult()).longValue();
         } finally {
             em.close();
@@ -266,9 +268,9 @@ public class ProgressDao {
         EntityManager em = JpaUtils.getEntityManager();
         try {
             jakarta.persistence.Query q = em.createNativeQuery(
-                "SELECT DATE(prog_date) AS day, COUNT(*) AS solves " +
-                "FROM progress WHERE user_id = ? AND prog_date >= DATE_SUB(CURDATE(), INTERVAL ? DAY) " +
-                "GROUP BY DATE(prog_date) ORDER BY day ASC");
+                    "SELECT DATE(prog_date) AS day, COUNT(*) AS solves " +
+                            "FROM progress WHERE user_id = ? AND prog_date >= DATE_SUB(CURDATE(), INTERVAL ? DAY) " +
+                            "GROUP BY DATE(prog_date) ORDER BY day ASC");
             q.setParameter(1, userId);
             q.setParameter(2, days);
             return q.getResultList();
@@ -281,17 +283,18 @@ public class ProgressDao {
 
     // Today — 4 segments: 00-06, 06-12, 12-18, 18-00
     public Map<String, Object> getTodayChart() {
-        String[] labels = {"00-06", "06-12", "12-18", "18-00"};
+        String[] labels = { "00-06", "06-12", "12-18", "18-00" };
         long[] data = new long[4];
         EntityManager em = JpaUtils.getEntityManager();
         try {
             jakarta.persistence.Query q = em.createNativeQuery(
-                "SELECT FLOOR(HOUR(prog_date) / 6) AS seg, COUNT(*) AS cnt " +
-                "FROM progress WHERE DATE(prog_date) = CURDATE() GROUP BY seg");
+                    "SELECT FLOOR(HOUR(prog_date) / 6) AS seg, COUNT(*) AS cnt " +
+                            "FROM progress WHERE DATE(prog_date) = CURDATE() GROUP BY seg");
             List<Object[]> rows = q.getResultList();
             for (Object[] row : rows) {
                 int seg = ((Number) row[0]).intValue();
-                if (seg >= 0 && seg < 4) data[seg] = ((Number) row[1]).longValue();
+                if (seg >= 0 && seg < 4)
+                    data[seg] = ((Number) row[1]).longValue();
             }
         } finally {
             em.close();
@@ -302,20 +305,22 @@ public class ProgressDao {
         return result;
     }
 
-    // Today — 4 segments: 00-06, 06-12, 12-18, 18-00 (chỉ của 1 user, cho biểu đồ profile)
+    // Today — 4 segments: 00-06, 06-12, 12-18, 18-00 (chỉ của 1 user, cho biểu đồ
+    // profile)
     public Map<String, Object> getUserTodayChart(int userId) {
-        String[] labels = {"00-06", "06-12", "12-18", "18-00"};
+        String[] labels = { "00-06", "06-12", "12-18", "18-00" };
         long[] data = new long[4];
         EntityManager em = JpaUtils.getEntityManager();
         try {
             jakarta.persistence.Query q = em.createNativeQuery(
-                "SELECT FLOOR(HOUR(prog_date) / 6) AS seg, COUNT(*) AS cnt " +
-                "FROM progress WHERE user_id = ? AND DATE(prog_date) = CURDATE() GROUP BY seg");
+                    "SELECT FLOOR(HOUR(prog_date) / 6) AS seg, COUNT(*) AS cnt " +
+                            "FROM progress WHERE user_id = ? AND DATE(prog_date) = CURDATE() GROUP BY seg");
             q.setParameter(1, userId);
             List<Object[]> rows = q.getResultList();
             for (Object[] row : rows) {
                 int seg = ((Number) row[0]).intValue();
-                if (seg >= 0 && seg < 4) data[seg] = ((Number) row[1]).longValue();
+                if (seg >= 0 && seg < 4)
+                    data[seg] = ((Number) row[1]).longValue();
             }
         } finally {
             em.close();
@@ -328,14 +333,14 @@ public class ProgressDao {
 
     // Week — 7 segments: Mon-Sun
     public Map<String, Object> getWeekChart() {
-        String[] labels = {"Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"};
+        String[] labels = { "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun" };
         long[] data = new long[7];
         EntityManager em = JpaUtils.getEntityManager();
         try {
             jakarta.persistence.Query q = em.createNativeQuery(
-                "SELECT DAYOFWEEK(prog_date) AS dow, COUNT(*) AS cnt " +
-                "FROM progress WHERE prog_date >= DATE_SUB(CURDATE(), INTERVAL 7 DAY) " +
-                "GROUP BY dow");
+                    "SELECT DAYOFWEEK(prog_date) AS dow, COUNT(*) AS cnt " +
+                            "FROM progress WHERE prog_date >= DATE_SUB(CURDATE(), INTERVAL 7 DAY) " +
+                            "GROUP BY dow");
             List<Object[]> rows = q.getResultList();
             for (Object[] row : rows) {
                 int dow = ((Number) row[0]).intValue(); // 1=Sun, 2=Mon, ..., 7=Sat
@@ -353,18 +358,19 @@ public class ProgressDao {
 
     // Month — 4 segments: Week 1-4
     public Map<String, Object> getMonthChart() {
-        String[] labels = {"Week 1", "Week 2", "Week 3", "Week 4"};
+        String[] labels = { "Week 1", "Week 2", "Week 3", "Week 4" };
         long[] data = new long[4];
         EntityManager em = JpaUtils.getEntityManager();
         try {
             jakarta.persistence.Query q = em.createNativeQuery(
-                "SELECT FLOOR((DAY(prog_date) - 1) / 7) AS wk, COUNT(*) AS cnt " +
-                "FROM progress WHERE prog_date >= DATE_SUB(CURDATE(), INTERVAL 30 DAY) " +
-                "GROUP BY wk");
+                    "SELECT FLOOR((DAY(prog_date) - 1) / 7) AS wk, COUNT(*) AS cnt " +
+                            "FROM progress WHERE prog_date >= DATE_SUB(CURDATE(), INTERVAL 30 DAY) " +
+                            "GROUP BY wk");
             List<Object[]> rows = q.getResultList();
             for (Object[] row : rows) {
                 int wk = ((Number) row[0]).intValue();
-                if (wk >= 0 && wk < 4) data[wk] = ((Number) row[1]).longValue();
+                if (wk >= 0 && wk < 4)
+                    data[wk] = ((Number) row[1]).longValue();
             }
         } finally {
             em.close();
@@ -377,18 +383,19 @@ public class ProgressDao {
 
     // 3 Months — 3 segments: Month 1-3
     public Map<String, Object> getThreeMonthsChart() {
-        String[] labels = {"Month 1", "Month 2", "Month 3"};
+        String[] labels = { "Month 1", "Month 2", "Month 3" };
         long[] data = new long[3];
         EntityManager em = JpaUtils.getEntityManager();
         try {
             jakarta.persistence.Query q = em.createNativeQuery(
-                "SELECT TIMESTAMPDIFF(MONTH, prog_date, CURDATE()) AS mo, COUNT(*) AS cnt " +
-                "FROM progress WHERE prog_date >= DATE_SUB(CURDATE(), INTERVAL 90 DAY) " +
-                "GROUP BY mo");
+                    "SELECT TIMESTAMPDIFF(MONTH, prog_date, CURDATE()) AS mo, COUNT(*) AS cnt " +
+                            "FROM progress WHERE prog_date >= DATE_SUB(CURDATE(), INTERVAL 90 DAY) " +
+                            "GROUP BY mo");
             List<Object[]> rows = q.getResultList();
             for (Object[] row : rows) {
                 int mo = ((Number) row[0]).intValue();
-                if (mo >= 0 && mo < 3) data[mo] = ((Number) row[1]).longValue();
+                if (mo >= 0 && mo < 3)
+                    data[mo] = ((Number) row[1]).longValue();
             }
         } finally {
             em.close();
@@ -401,18 +408,19 @@ public class ProgressDao {
 
     // Total — 12 segments: Jan-Dec (current year)
     public Map<String, Object> getTotalChart() {
-        String[] labels = {"Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"};
+        String[] labels = { "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec" };
         long[] data = new long[12];
         EntityManager em = JpaUtils.getEntityManager();
         try {
             jakarta.persistence.Query q = em.createNativeQuery(
-                "SELECT MONTH(prog_date) AS mo, COUNT(*) AS cnt " +
-                "FROM progress WHERE YEAR(prog_date) = YEAR(CURDATE()) " +
-                "GROUP BY mo");
+                    "SELECT MONTH(prog_date) AS mo, COUNT(*) AS cnt " +
+                            "FROM progress WHERE YEAR(prog_date) = YEAR(CURDATE()) " +
+                            "GROUP BY mo");
             List<Object[]> rows = q.getResultList();
             for (Object[] row : rows) {
                 int mo = ((Number) row[0]).intValue();
-                if (mo >= 1 && mo <= 12) data[mo - 1] = ((Number) row[1]).longValue();
+                if (mo >= 1 && mo <= 12)
+                    data[mo - 1] = ((Number) row[1]).longValue();
             }
         } finally {
             em.close();
@@ -420,7 +428,8 @@ public class ProgressDao {
         Map<String, Object> result = new LinkedHashMap<>();
         result.put("labels", List.of(labels));
         List<Long> dataList = new ArrayList<>();
-        for (long d : data) dataList.add(d);
+        for (long d : data)
+            dataList.add(d);
         result.put("data", dataList);
         return result;
     }
@@ -430,8 +439,8 @@ public class ProgressDao {
         EntityManager em = JpaUtils.getEntityManager();
         try {
             StringBuilder jpql = new StringBuilder(
-                "SELECT COUNT(p) FROM Puzzle p, Progress pr " +
-                "WHERE p.puzId = pr.puzId AND pr.userId = :userId");
+                    "SELECT COUNT(p) FROM Puzzle p, Progress pr " +
+                            "WHERE p.puzId = pr.puzId AND pr.userId = :userId");
             if (search != null && !search.trim().isEmpty()) {
                 jpql.append(" AND LOWER(p.puzTitle) LIKE LOWER(:search)");
             }
@@ -468,15 +477,16 @@ public class ProgressDao {
         EntityManager em = JpaUtils.getEntityManager();
         try {
             jakarta.persistence.Query q = em.createNativeQuery(
-                "SELECT pr.user_id, u.user_name, pr.prog_time, c.con_title, p.puz_title, u.user_avatar, u.user_isadmin, t.trop_avatar " +
-                "FROM progress pr " +
-                "JOIN user u ON pr.user_id = u.user_id " +
-                "LEFT JOIN trophy t ON u.user_selectedtrophy_id = t.trop_id " +
-                "JOIN puzzle p ON pr.puz_id = p.puz_id " +
-                "JOIN contest c ON p.con_id = c.con_id " +
-                "WHERE pr.prog_time IS NOT NULL AND u.user_isactive = true AND p.con_id IS NOT NULL " +
-                "ORDER BY pr.prog_time ASC " +
-                "LIMIT ?");
+                    "SELECT pr.user_id, u.user_name, pr.prog_time, c.con_title, p.puz_title, u.user_avatar, u.user_isadmin, t.trop_avatar "
+                            +
+                            "FROM progress pr " +
+                            "JOIN user u ON pr.user_id = u.user_id " +
+                            "LEFT JOIN trophy t ON u.user_selectedtrophy_id = t.trop_id " +
+                            "JOIN puzzle p ON pr.puz_id = p.puz_id " +
+                            "JOIN contest c ON p.con_id = c.con_id " +
+                            "WHERE pr.prog_time IS NOT NULL AND u.user_isactive = true AND p.con_id IS NOT NULL " +
+                            "ORDER BY pr.prog_time ASC " +
+                            "LIMIT ?");
             q.setParameter(1, limit);
             List<Object[]> rows = q.getResultList();
             List<Map<String, Object>> result = new ArrayList<>();
@@ -503,27 +513,28 @@ public class ProgressDao {
         EntityManager em = JpaUtils.getEntityManager();
         try {
             jakarta.persistence.Query q = em.createNativeQuery(
-                "SELECT u.user_id, u.user_name, u.user_avatar, u.user_isadmin, t.trop_avatar, COUNT(DISTINCT cq.con_id) AS contest_count " +
-                "FROM user u " +
-                "LEFT JOIN trophy t ON u.user_selectedtrophy_id = t.trop_id " +
-                "JOIN ( " +
-                "  SELECT ut.user_id, c.con_id " +
-                "  FROM user_trophy ut " +
-                "  JOIN contest c ON c.trop_id = ut.trop_id " +
-                "  UNION ALL " +
-                "  SELECT pr.user_id, p.con_id " +
-                "  FROM progress pr " +
-                "  JOIN puzzle p ON pr.puz_id = p.puz_id " +
-                "  WHERE p.con_id IS NOT NULL " +
-                "  GROUP BY pr.user_id, p.con_id " +
-                "  HAVING COUNT(DISTINCT pr.puz_id) >= ( " +
-                "    SELECT COUNT(*) FROM puzzle p2 WHERE p2.con_id = p.con_id " +
-                "  ) " +
-                ") cq ON u.user_id = cq.user_id " +
-                "WHERE u.user_isactive = true " +
-                "GROUP BY u.user_id, u.user_name, u.user_avatar, u.user_isadmin, t.trop_avatar " +
-                "ORDER BY contest_count DESC " +
-                "LIMIT ?");
+                    "SELECT u.user_id, u.user_name, u.user_avatar, u.user_isadmin, t.trop_avatar, COUNT(DISTINCT cq.con_id) AS contest_count "
+                            +
+                            "FROM user u " +
+                            "LEFT JOIN trophy t ON u.user_selectedtrophy_id = t.trop_id " +
+                            "JOIN ( " +
+                            "  SELECT ut.user_id, c.con_id " +
+                            "  FROM user_trophy ut " +
+                            "  JOIN contest c ON c.trop_id = ut.trop_id " +
+                            "  UNION ALL " +
+                            "  SELECT pr.user_id, p.con_id " +
+                            "  FROM progress pr " +
+                            "  JOIN puzzle p ON pr.puz_id = p.puz_id " +
+                            "  WHERE p.con_id IS NOT NULL " +
+                            "  GROUP BY pr.user_id, p.con_id " +
+                            "  HAVING COUNT(DISTINCT pr.puz_id) >= ( " +
+                            "    SELECT COUNT(*) FROM puzzle p2 WHERE p2.con_id = p.con_id " +
+                            "  ) " +
+                            ") cq ON u.user_id = cq.user_id " +
+                            "WHERE u.user_isactive = true " +
+                            "GROUP BY u.user_id, u.user_name, u.user_avatar, u.user_isadmin, t.trop_avatar " +
+                            "ORDER BY contest_count DESC " +
+                            "LIMIT ?");
             q.setParameter(1, limit);
             List<Object[]> rows = q.getResultList();
             List<Map<String, Object>> result = new ArrayList<>();
@@ -549,18 +560,19 @@ public class ProgressDao {
         EntityManager em = JpaUtils.getEntityManager();
         try {
             StringBuilder sql = new StringBuilder(
-                "SELECT pr.prog_id, pr.user_id, u.user_name, c.con_title, p.puz_title, " +
-                "u.user_avatar, u.user_isadmin, t.trop_avatar, " +
-                "CASE WHEN EXISTS (SELECT 1 FROM progress pr2 WHERE pr2.user_id = :uid AND pr2.puz_id = pr.puz_id) " +
-                "THEN pr.prog_code ELSE NULL END AS prog_code, " +
-                "CHAR_LENGTH(pr.prog_code) AS code_length " +
-                "FROM progress pr " +
-                "JOIN user u ON pr.user_id = u.user_id " +
-                "LEFT JOIN trophy t ON u.user_selectedtrophy_id = t.trop_id " +
-                "JOIN puzzle p ON pr.puz_id = p.puz_id " +
-                "JOIN contest c ON p.con_id = c.con_id " +
-                "WHERE pr.prog_code IS NOT NULL AND u.user_isactive = true AND p.con_id IS NOT NULL " +
-                "ORDER BY code_length ASC LIMIT :limit");
+                    "SELECT pr.prog_id, pr.user_id, u.user_name, c.con_title, p.puz_title, " +
+                            "u.user_avatar, u.user_isadmin, t.trop_avatar, " +
+                            "CASE WHEN EXISTS (SELECT 1 FROM progress pr2 WHERE pr2.user_id = :uid AND pr2.puz_id = pr.puz_id) "
+                            +
+                            "THEN pr.prog_code ELSE NULL END AS prog_code, " +
+                            "CHAR_LENGTH(pr.prog_code) AS code_length " +
+                            "FROM progress pr " +
+                            "JOIN user u ON pr.user_id = u.user_id " +
+                            "LEFT JOIN trophy t ON u.user_selectedtrophy_id = t.trop_id " +
+                            "JOIN puzzle p ON pr.puz_id = p.puz_id " +
+                            "JOIN contest c ON p.con_id = c.con_id " +
+                            "WHERE pr.prog_code IS NOT NULL AND u.user_isactive = true AND p.con_id IS NOT NULL " +
+                            "ORDER BY code_length ASC LIMIT :limit");
 
             jakarta.persistence.Query q = em.createNativeQuery(sql.toString());
             q.setParameter("uid", userId != null ? userId : -1);
@@ -591,9 +603,9 @@ public class ProgressDao {
         EntityManager em = JpaUtils.getEntityManager();
         try {
             jakarta.persistence.Query q = em.createNativeQuery(
-                "SELECT COUNT(DISTINCT pr.user_id) FROM progress pr " +
-                "JOIN puzzle p ON pr.puz_id = p.puz_id " +
-                "WHERE p.con_id = ?");
+                    "SELECT COUNT(DISTINCT pr.user_id) FROM progress pr " +
+                            "JOIN puzzle p ON pr.puz_id = p.puz_id " +
+                            "WHERE p.con_id = ?");
             q.setParameter(1, contestId);
             return ((Number) q.getSingleResult()).longValue();
         } finally {
@@ -606,9 +618,9 @@ public class ProgressDao {
         EntityManager em = JpaUtils.getEntityManager();
         try {
             jakarta.persistence.Query q = em.createNativeQuery(
-                "SELECT COUNT(DISTINCT pr.user_id) FROM progress pr " +
-                "JOIN puzzle p ON pr.puz_id = p.puz_id " +
-                "WHERE p.con_id = ? AND pr.prog_time IS NOT NULL");
+                    "SELECT COUNT(DISTINCT pr.user_id) FROM progress pr " +
+                            "JOIN puzzle p ON pr.puz_id = p.puz_id " +
+                            "WHERE p.con_id = ? AND pr.prog_time IS NOT NULL");
             q.setParameter(1, contestId);
             return ((Number) q.getSingleResult()).longValue();
         } finally {
@@ -620,7 +632,7 @@ public class ProgressDao {
         EntityManager em = JpaUtils.getEntityManager();
         try {
             jakarta.persistence.Query q = em.createNativeQuery(
-                "SELECT COUNT(*) FROM puzzle WHERE con_id = ?");
+                    "SELECT COUNT(*) FROM puzzle WHERE con_id = ?");
             q.setParameter(1, contestId);
             return ((Number) q.getSingleResult()).longValue();
         } finally {
@@ -632,9 +644,9 @@ public class ProgressDao {
         EntityManager em = JpaUtils.getEntityManager();
         try {
             jakarta.persistence.Query q = em.createNativeQuery(
-                "SELECT COUNT(DISTINCT pr.puz_id) FROM progress pr " +
-                "JOIN puzzle p ON pr.puz_id = p.puz_id " +
-                "WHERE pr.user_id = ? AND p.con_id = ?");
+                    "SELECT COUNT(DISTINCT pr.puz_id) FROM progress pr " +
+                            "JOIN puzzle p ON pr.puz_id = p.puz_id " +
+                            "WHERE pr.user_id = ? AND p.con_id = ?");
             q.setParameter(1, userId);
             q.setParameter(2, contestId);
             return ((Number) q.getSingleResult()).longValue();
@@ -647,7 +659,7 @@ public class ProgressDao {
         EntityManager em = JpaUtils.getEntityManager();
         try {
             jakarta.persistence.Query q = em.createNativeQuery(
-                "SELECT COUNT(*) FROM progress WHERE user_id = ? AND puz_id = ?");
+                    "SELECT COUNT(*) FROM progress WHERE user_id = ? AND puz_id = ?");
             q.setParameter(1, userId);
             q.setParameter(2, puzId);
             return ((Number) q.getSingleResult()).longValue() > 0;
